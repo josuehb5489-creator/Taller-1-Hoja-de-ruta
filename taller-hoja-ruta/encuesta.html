@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Encuesta previa · Taller Hoja de Ruta DGIG</title>
+<link rel="stylesheet" href="assets/styles.css">
+<script src="config.js"></script><script src="assets/app.js"></script>
+</head>
+<body>
+<main><div class="wrap" id="app">
+  <div class="kicker">Encuesta previa · anónima</div>
+  <h1>Antes del taller: ¿qué pensamos hoy?</h1>
+  <p class="lead">No hay respuestas correctas. Escriba con sus palabras lo que piensa hoy. Las respuestas no se asocian a ninguna persona ni proceso, y se usarán para orientar la discusión del taller.</p>
+  <form id="f"></form>
+</div></main>
+<script>
+TALLER.header("inicio", { noNav: true });
+const { C, esc } = TALLER;
+const FLAG = "taller_encuesta_enviada_" + C.SESION;
+const f = document.getElementById("f");
+
+if (TALLER.store(FLAG)) {
+  document.getElementById("app").innerHTML = `<div class="card done"><div class="big">✓</div><h2>Ya respondió la encuesta</h2>
+    <p class="lead" style="margin:8px auto 0">Gracias. Sus respuestas ya fueron registradas de forma anónima. Nos vemos en el taller.</p></div>`;
+} else {
+  f.innerHTML = C.PREGUNTAS_ENCUESTA.map((q, i) => `
+    <div class="card">
+      <div class="q-head"><span class="step">${i + 1}</span><p>${esc(q)}</p></div>
+      <textarea id="p${i}" aria-label="${esc(q)}" placeholder="Escriba su respuesta…"></textarea>
+    </div>`).join("") +
+    `<div class="actions"><span class="small" id="cnt"></span><button class="btn" type="submit" id="go">Enviar respuestas</button></div>`;
+
+  const upd = () => {
+    const n = C.PREGUNTAS_ENCUESTA.filter((_, i) => document.getElementById("p" + i).value.trim()).length;
+    document.getElementById("cnt").textContent = n + " de " + C.PREGUNTAS_ENCUESTA.length + " respondidas";
+  };
+  f.addEventListener("input", upd); upd();
+
+  f.addEventListener("submit", async e => {
+    e.preventDefault();
+    const resp = C.PREGUNTAS_ENCUESTA.map((_, i) => document.getElementById("p" + i).value.trim());
+    if (!resp.some(Boolean)) return TALLER.toast("Responda al menos una pregunta.", true);
+    const b = document.getElementById("go"); b.disabled = true; b.textContent = "Enviando…";
+    try {
+      await TALLER.send({ tipo: "encuesta", respuestas: resp });
+      TALLER.store(FLAG, true);
+      document.getElementById("app").innerHTML = `<div class="card done"><div class="big">✓</div><h2>¡Gracias!</h2>
+        <p class="lead" style="margin:8px auto 0">Sus respuestas quedaron registradas de forma anónima. Las comentaremos en el taller.</p></div>`;
+      window.scrollTo(0, 0);
+    } catch (err) {
+      b.disabled = false; b.textContent = "Enviar respuestas";
+      TALLER.toast("No se pudo enviar: " + err.message + ". Intente de nuevo.", true);
+    }
+  });
+}
+</script>
+</body>
+</html>
