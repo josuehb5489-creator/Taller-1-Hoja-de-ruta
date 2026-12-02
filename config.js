@@ -36,14 +36,12 @@ window.TALLER_CONFIG = {
 
   // Actividad 1 — componentes de la ACMGN que se valoran
   COMPONENTES_ACMGN: [
-    { id: "det",  nombre: "Detección de expansión con Sentinel-1/2 (GEE)", desc: "Polígonos de cambio por comparación de periodos." },
-    { id: "unet", nombre: "Segmentación de huellas con U-Net", desc: "Huellas de edificación en imágenes de alta resolución." },
-    { id: "ra",   nombre: "Integración de registros administrativos + MGN", desc: "Cruce de huellas con RA, viviendas y referencias del MGN." },
-    { id: "ipg",  nombre: "Índice de Prioridad Geográfica (IPG)", desc: "Capa que define dónde es más crítico intervenir." },
-    { id: "mdec", nombre: "Matriz de decisiones oficina / campo", desc: "Decide por UPM si se actualiza en oficina o en campo." },
-    { id: "cal",  nombre: "Sistema de calidad ISO 19157 y reglas automáticas", desc: "Compuerta automática de calidad por lote." },
-    { id: "ver",  nombre: "Versionamiento, snapshots y rollback", desc: "Trazabilidad de cada versión del MGN." },
-    { id: "gob",  nombre: "Ciclo bianual, gobernanza y RACI", desc: "Año de planificación + año de ejecución, roles definidos." }
+    { id: "det",  nombre: "Detección de crecimiento urbano con Sentinel-1/2 (GEE)", desc: "Polígonos de cambio por comparación de periodos." },
+    { id: "hri",  nombre: "Descarga de imágenes de alta resolución de áreas con crecimiento urbano detectado", desc: "Solo donde se detectó crecimiento; consume créditos de imagen." },
+    { id: "unet", nombre: "Segmentación de huellas de edificaciones con U-Net (generación de footprints)", desc: "Huellas de edificación a partir de las imágenes de alta resolución." },
+    { id: "ra",   nombre: "Integración y comparación de registros administrativos con el MGN", desc: "Cruce de huellas con RA, viviendas y referencias del MGN." },
+    { id: "ipg",  nombre: "Elaboración del Índice de Prioridad Geográfica (IPG)", desc: "Capa por UPM que define dónde es más crítico intervenir." },
+    { id: "mdec", nombre: "Matriz de decisiones: actualización mediante trabajo de oficina / campo", desc: "Decide por UPM si se actualiza en oficina o en campo." }
   ],
 
   // Actividad 2 — etapas del viaje del dato (AEGEO)

@@ -52,7 +52,8 @@
 TALLER.header("", { noNav: true });
 const { C, esc } = TALLER;
 const TABS = [["enc", "Encuesta orientadora"], ["act1", "1 · ACMGN"], ["act2", "2 · AEGEO"], ["act3", "3 · DGIG"], ["prio", "Priorización"], ["datos", "Datos y evidencia"]];
-let tab = location.hash.slice(1) || "enc", D = null, qIdx = 0, timer = null;
+const PRES = new URLSearchParams(location.search).get("pres");
+let tab = PRES || location.hash.slice(1) || "enc", D = null, qIdx = 0, timer = null, presAuto = !!PRES;
 let key = new URLSearchParams(location.search).get("k") || sessionStorage.getItem("panel_k") || "";
 document.getElementById("ses").textContent = C.SESION;
 
@@ -247,6 +248,7 @@ async function load() {
     document.getElementById("upd").textContent = "Actualizado " + new Date().toLocaleTimeString("es-CR");
     draw();
     if (presOn()) presDraw();
+    if (presAuto) { presAuto = false; presOpen(); }
   } catch (e) {
     if (/clave/i.test(e.message)) { document.getElementById("gate").classList.remove("hidden"); document.getElementById("panel").classList.add("hidden"); }
     else TALLER.toast("No se pudo actualizar: " + e.message, true);
@@ -287,11 +289,15 @@ function presItems() {
       it.push({ k: "Actividad 2 · El viaje del dato", t: e.nombre, title: true, m: cnt(rows, A2) });
       rows.filter(r => r.comentario).forEach(r => it.push({ k: "Actividad 2 · " + e.nombre, q: "Dónde se traba", t: r.comentario, m: meta(r) }));
     });
+    const md = C.DIMENSIONES_AE.map(d => { const v = R.filter(r => r.item === "Madurez: " + d).map(r => +r.valor).filter(Boolean); return v.length ? `${d}: ${(v.reduce((a, b) => a + b, 0) / v.length).toFixed(1)}` : ""; }).filter(Boolean);
+    if (md.length) it.push({ k: "Actividad 2 · Madurez percibida (1 a 5)", t: md.join("\n"), title: true, m: "Promedio por dimensión" });
     const un = R.filter(r => r.item === "Una sola cosa que resolvería la AE");
     if (un.length) { it.push({ k: "Actividad 2", t: "Si la Arquitectura Empresarial resolviera una sola cosa…", title: true, m: un.length + " respuestas" });
       un.forEach(r => it.push({ k: "Actividad 2", q: "Una sola cosa", t: r.comentario, m: meta(r) })); }
   } else if (tab === "act3") {
     const R = L.filter(r => r.actividad === "act3");
+    const pr = R.filter(r => r.item === "Preparación para la transición").map(r => +r.valor).filter(Boolean);
+    if (pr.length) it.push({ k: "Actividad 3 · Preparación para la transición", t: `${(pr.reduce((a, b) => a + b, 0) / pr.length).toFixed(1)} de 5`, title: true, m: `Promedio de ${pr.length} procesos` });
     [["Conservar", "Conservar"], ["Soltar", "Soltar"], ["Necesitar", "Necesitar"], ["Pre-mortem 2030", "Pre-mortem 2030: ¿qué salió mal?"], ["Compromiso", "Aportes y compromisos"]].forEach(([item, tit]) => {
       const rows = R.filter(r => r.item === item);
       if (!rows.length) return;

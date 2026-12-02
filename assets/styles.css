@@ -132,3 +132,6 @@ body.big-text{font-size:19px}
 body.big-text .quote,body.big-text .note{font-size:18px}
 .hidden{display:none!important}
 .gate{max-width:420px;margin:40px auto}
+
+.topbar nav a.pres-link{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);padding:5px 11px;border-radius:7px;opacity:1}
+.topbar nav a.pres-link:hover{background:rgba(255,255,255,.24);text-decoration:none}

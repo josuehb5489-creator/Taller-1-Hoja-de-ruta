@@ -119,8 +119,10 @@
       ["actividad3.html", "3 · DGIG", "act3"],
       ["priorizacion.html", "Priorización", "prio"]
     ];
+    const presTab = { enc: "enc", act1: "act1", act2: "act2", act3: "act3", prio: "prio" }[active] || "enc";
     const nav = opts.noNav ? "" : "<nav>" + links.map(l =>
-      `<a href="${l[0]}" class="${l[2] === active ? "on" : ""}">${l[1]}</a>`).join("") + "</nav>";
+      `<a href="${l[0]}" class="${l[2] === active ? "on" : ""}">${l[1]}</a>`).join("") +
+      `<a href="panel.html?pres=${presTab}" class="pres-link" title="Ver las respuestas de esta actividad en modo presentador">▶ Presentador</a></nav>`;
     const demo = DEMO ? `<div class="demo-banner">Modo demo: las respuestas se guardan solo en este navegador. Configure <code>APPS_SCRIPT_URL</code> en <code>config.js</code> para el taller real.</div>` : "";
     document.body.insertAdjacentHTML("afterbegin",
       `<header class="topbar"><div class="wrap"><div class="brand"><b>${esc(C.TITULO)}</b><span>${esc(C.SUBTITULO)}</span></div>${nav}</div></header>${demo}`);
