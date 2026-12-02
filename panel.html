@@ -20,20 +20,38 @@
     <div class="toolbar">
       <div><div class="kicker" style="margin:0">Panel del facilitador · sesión <span id="ses"></span></div><span class="small" id="upd"></span></div>
       <span class="sp"></span>
-      <label class="small"><input type="checkbox" id="showProc"> Mostrar proceso</label>
+      <label class="small"><input type="checkbox" id="showProc" checked> Mostrar proceso</label>
       <label class="small"><input type="checkbox" id="big"> Texto grande</label>
       <label class="small"><input type="checkbox" id="auto" checked> Actualizar solo</label>
       <button class="btn sec sm" id="refresh">↻ Actualizar</button>
+      <button class="btn sm" id="present">▶ Modo presentador</button>
     </div>
     <div class="stats" id="stats"></div>
     <div class="tabs" id="tabs"></div>
     <div id="view"></div>
   </div>
 </div></main>
+<div id="pres" class="pres hidden" role="dialog" aria-label="Modo presentador">
+  <div class="pres-top"><span id="presK"></span><span><button class="pbtn" id="presFs" title="Pantalla completa">⛶</button><button class="pbtn" id="presX" title="Salir (Esc)">✕</button></span></div>
+  <div class="pres-body"><p class="pres-q" id="presQ"></p><p class="pres-t" id="presT"></p><p class="pres-m" id="presM"></p></div>
+  <div class="pres-bot"><button class="pbtn" id="presPrev">← Anterior</button><span id="presN"></span><button class="pbtn" id="presNext">Siguiente →</button></div>
+</div>
+<style>
+.pres{position:fixed;inset:0;background:#12355B;color:#F6F7F3;z-index:100;display:flex;flex-direction:column;padding:28px 48px}
+.pres-top,.pres-bot{display:flex;justify-content:space-between;align-items:center;font-size:18px;color:#8ED3DC;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.pres-bot{text-transform:none;letter-spacing:0;color:#C9D8E3}
+.pres-body{flex:1;display:flex;flex-direction:column;justify-content:center;max-width:1300px;margin:0 auto;width:100%}
+.pres-q{font-size:24px;color:#C9D8E3;margin:0 0 24px;line-height:1.35}
+.pres-t{font-size:clamp(28px,3.6vw,56px);line-height:1.25;font-weight:600;margin:0;white-space:pre-wrap}
+.pres-t.title{color:#E6AE3A;font-size:clamp(34px,4.4vw,68px)}
+.pres-m{font-size:22px;color:#8ED3DC;margin:28px 0 0}
+.pbtn{font:inherit;font-size:18px;background:rgba(255,255,255,.1);color:#F6F7F3;border:1px solid rgba(255,255,255,.25);border-radius:9px;padding:10px 16px;cursor:pointer;margin-left:8px}
+.pbtn:hover{background:rgba(255,255,255,.2)}
+</style>
 <script>
 TALLER.header("", { noNav: true });
 const { C, esc } = TALLER;
-const TABS = [["enc", "Encuesta previa"], ["act1", "1 · ACTMGN"], ["act2", "2 · AEGEO"], ["act3", "3 · DGIG"], ["prio", "Priorización"], ["datos", "Datos y evidencia"]];
+const TABS = [["enc", "Encuesta orientadora"], ["act1", "1 · ACMGN"], ["act2", "2 · AEGEO"], ["act3", "3 · DGIG"], ["prio", "Priorización"], ["datos", "Datos y evidencia"]];
 let tab = location.hash.slice(1) || "enc", D = null, qIdx = 0, timer = null;
 let key = new URLSearchParams(location.search).get("k") || sessionStorage.getItem("panel_k") || "";
 document.getElementById("ses").textContent = C.SESION;
@@ -61,20 +79,23 @@ function words(texts) {
   return Object.entries(cnt).sort((a, b) => b[1] - a[1]).slice(0, 14);
 }
 
+function encuestas() { return TALLER.latest(D.encuesta, r => r.participante || r.envio); }
 function vEnc() {
-  const E = D.encuesta, Q = C.PREGUNTAS_ENCUESTA;
-  const ans = E.map(r => r["p" + (qIdx + 1)]).filter(v => v && String(v).trim());
+  const E = encuestas(), Q = C.PREGUNTAS_ENCUESTA;
+  const rows = E.filter(r => r["p" + (qIdx + 1)] && String(r["p" + (qIdx + 1)]).trim());
+  const ans = rows.map(r => r["p" + (qIdx + 1)]);
+  const sp = document.getElementById("showProc").checked;
   const w = words(ans);
   return `<div class="toolbar">${Q.map((_, i) => `<button class="btn sm ${i === qIdx ? "" : "sec"}" data-q="${i}">Pregunta ${i + 1}</button>`).join("")}</div>
     <div class="card"><div class="q-head"><span class="step">${qIdx + 1}</span><h2 style="margin:0">${esc(Q[qIdx])}</h2></div>
     <p class="small">${ans.length} de ${E.length} personas respondieron esta pregunta</p>
     ${w.length ? `<div class="chips">${w.map(x => `<span class="badge" style="font-size:${12 + Math.min(x[1], 6) * 2}px">${esc(x[0])} · ${x[1]}</span>`).join("")}</div>` : ""}
     </div>
-    <div class="card">${ans.length ? ans.map(a => `<div class="quote">${esc(a)}</div>`).join("") : `<p class="empty">Sin respuestas todavía.</p>`}</div>`;
+    <div class="card">${rows.length ? rows.map(r => `<div class="quote">${esc(r["p" + (qIdx + 1)])}${sp && r.proceso ? `<small>${esc(r.proceso)}</small>` : ""}</div>`).join("") : `<p class="empty">Sin respuestas todavía.</p>`}</div>`;
 }
 function vAct1() {
   const R = TALLER.latest(D.respuestas).filter(r => r.actividad === "act1");
-  const comps = C.COMPONENTES_ACTMGN;
+  const comps = C.COMPONENTES;
   let html = `<div class="card"><h2>Impacto percibido por componente</h2>${legend(A1)}` +
     comps.map(c => stacked(R.filter(r => r.item === c.nombre), A1, c.nombre)).join("") + `</div>`;
   if (document.getElementById("showProc").checked) {
@@ -91,7 +112,7 @@ function vAct1() {
     const cm = R.filter(r => r.item === c.nombre && r.comentario);
     return cm.length ? `<div class="card"><h3>${esc(c.nombre)}</h3>${cm.map(r => `<div class="quote">${TALLER.badge(r.categoria)}${esc(r.comentario)}${document.getElementById("showProc").checked ? `<small>${esc(r.proceso)}</small>` : ""}</div>`).join("")}</div>` : "";
   }).join("") + `</div>`;
-  html += `<div class="card"><h2>Mejoras propuestas a la metodología</h2>${quotes(R.filter(r => r.item === "Mejora metodológica ACTMGN"))}</div>`;
+  html += `<div class="card"><h2>Mejoras propuestas a la metodología</h2>${quotes(R.filter(r => r.item === "Mejora metodológica ACMGN"))}</div>`;
   return html;
 }
 function vAct2() {
@@ -167,13 +188,13 @@ function download(name, text) {
 }
 function exportCSV(which) {
   const s = C.SESION;
-  if (which === "encuesta") return download(`encuesta_${s}.csv`, csv(D.encuesta, ["ts", "sesion", "p1", "p2", "p3", "p4", "p5"]));
+  if (which === "encuesta") return download(`encuesta_${s}.csv`, csv(D.encuesta, ["ts", "sesion", "participante", "proceso", "p1", "p2", "p3", "p4", "p5"]));
   if (which === "respuestas") return download(`respuestas_${s}.csv`, csv(D.respuestas, ["ts", "sesion", "envio", "participante", "proceso", "actividad", "item", "valor", "comentario", "categoria", "aporte_id"]));
   if (which === "votos") return download(`votos_${s}.csv`, csv(D.votos, ["ts", "sesion", "envio", "participante", "aporte_id"]));
   const votos = TALLER.latest(D.votos, r => r.participante), cnt = {};
   votos.forEach(v => cnt[v.aporte_id] = (cnt[v.aporte_id] || 0) + 1);
   const rows = TALLER.latest(D.respuestas).filter(r => String(r.comentario || "").trim()).map(r => ({
-    aporte_id: r.aporte_id, actividad: TALLER.ACTIVIDADES[r.actividad] || r.actividad, proyecto: { act1: "P4 ACTMGN", act2: "P1 AEGEO", act3: "Transición DGIG" }[r.actividad],
+    aporte_id: r.aporte_id, actividad: TALLER.ACTIVIDADES[r.actividad] || r.actividad, proyecto: { act1: "P4 ACMGN", act2: "P1 AEGEO", act3: "Transición DGIG" }[r.actividad],
     proceso: r.proceso, item: r.item, categoria: (TALLER.CATEGORIAS[r.categoria] || {}).label || r.categoria, aporte: r.comentario, votos: cnt[r.aporte_id] || 0, accion_propuesta: "", responsable: "", estado: ""
   })).sort((a, b) => b.votos - a.votos);
   download(`matriz_aportes_${s}.csv`, csv(rows, ["aporte_id", "actividad", "proyecto", "proceso", "item", "categoria", "aporte", "votos", "accion_propuesta", "responsable", "estado"]));
@@ -183,12 +204,12 @@ function demoSeed() {
   const pick = a => a[Math.floor(Math.random() * a.length)], ts = () => new Date(Date.now() - Math.random() * 3e6).toISOString();
   const db = { encuesta: [], respuestas: [], votos: [] };
   const frases = ["Porque hoy dependemos de personas clave y procesos manuales difíciles de sostener.", "Para responder más rápido a las operaciones estadísticas con un marco siempre actualizado.", "Ordenar quién hace qué, con qué datos y con qué herramientas, y que quede documentado.", "Pasamos de producir mapas a gestionar información geoespacial como activo institucional.", "Compromiso con la calidad, documentar lo que hacemos y aprender nuevas herramientas."];
-  for (let i = 0; i < 7; i++) { const r = { ts: ts(), sesion: C.SESION, envio: "d" + i }; frases.forEach((f, j) => r["p" + (j + 1)] = Math.random() > .15 ? f : ""); db.encuesta.push(r); }
+  for (let i = 0; i < 7; i++) { const r = { ts: ts(), sesion: C.SESION, envio: "d" + i, participante: "demo-" + i, proceso: C.PROCESOS[i % C.PROCESOS.length] }; frases.forEach((f, j) => r["p" + (j + 1)] = Math.random() > .15 ? f : ""); db.encuesta.push(r); }
   const procs = C.PROCESOS.slice(0, 7), A = ["facilita", "neutral", "complica", "duda"], S = ["bien", "dificultad", "critico", "na"];
   const coms = ["Reduciría la carga de recorrido en campo.", "Necesitamos capacitación antes de adoptarlo.", "Cambia el orden de nuestro flujo, hay que ajustar el procedimiento.", "No queda claro quién valida el resultado.", "Hoy esto se hace en hojas de Excel separadas."];
   procs.forEach((p, i) => {
     const pid = "demo-" + i, t = ts();
-    C.COMPONENTES_ACTMGN.forEach(c => { const v = pick(A), cm = Math.random() > .7 ? pick(coms) : ""; db.respuestas.push({ ts: t, sesion: C.SESION, envio: "e1" + i, participante: pid, proceso: p, actividad: "act1", item: c.nombre, valor: v, comentario: cm, categoria: cm ? { facilita: "idea", neutral: "mejora", complica: "impacto", duda: "necesidad" }[v] : "", aporte_id: cm ? TALLER.uid("a-") : "" }); });
+    C.COMPONENTES.forEach(c => { const v = pick(A), cm = Math.random() > .7 ? pick(coms) : ""; db.respuestas.push({ ts: t, sesion: C.SESION, envio: "e1" + i, participante: pid, proceso: p, actividad: "act1", item: c.nombre, valor: v, comentario: cm, categoria: cm ? { facilita: "idea", neutral: "mejora", complica: "impacto", duda: "necesidad" }[v] : "", aporte_id: cm ? TALLER.uid("a-") : "" }); });
     C.ETAPAS_DATO.forEach(e => { const cm = Math.random() > .75 ? pick(coms) : ""; db.respuestas.push({ ts: t, sesion: C.SESION, envio: "e2" + i, participante: pid, proceso: p, actividad: "act2", item: "Etapa: " + e.nombre, valor: pick(S), comentario: cm, categoria: cm ? "impacto" : "", aporte_id: cm ? TALLER.uid("a-") : "" }); });
     C.DIMENSIONES_AE.forEach(d => db.respuestas.push({ ts: t, sesion: C.SESION, envio: "e2" + i, participante: pid, proceso: p, actividad: "act2", item: "Madurez: " + d, valor: String(1 + Math.floor(Math.random() * 4)), comentario: "", categoria: "", aporte_id: "" }));
     db.respuestas.push({ ts: t, sesion: C.SESION, envio: "e2" + i, participante: pid, proceso: p, actividad: "act2", item: "Una sola cosa que resolvería la AE", valor: "", comentario: pick(["Una base de datos única con versiones.", "Saber exactamente en qué estado está cada lote.", "Eliminar la doble digitación."]), categoria: "idea", aporte_id: TALLER.uid("a-") });
@@ -207,7 +228,7 @@ function draw() {
   document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => { tab = b.dataset.t; location.hash = tab; draw(); });
   const L = TALLER.latest(D.respuestas), part = a => new Set(L.filter(r => r.actividad === a).map(r => r.participante)).size;
   const votantes = new Set(D.votos.map(v => v.participante)).size;
-  document.getElementById("stats").innerHTML = [[D.encuesta.length, "encuestas previas"], [part("act1"), "en actividad 1"], [part("act2"), "en actividad 2"], [part("act3"), "en actividad 3"], [TALLER.aportes(D.respuestas).length, "aportes"], [votantes, "personas votaron"]]
+  document.getElementById("stats").innerHTML = [[encuestas().length, "encuestas"], [part("act1"), "en actividad 1"], [part("act2"), "en actividad 2"], [part("act3"), "en actividad 3"], [TALLER.aportes(D.respuestas).length, "aportes"], [votantes, "personas votaron"]]
     .map(s => `<div class="stat"><b>${s[0]}</b><span>${s[1]}</span></div>`).join("");
   const V = { enc: vEnc, act1: vAct1, act2: vAct2, act3: vAct3, prio: vPrio, datos: vDatos }[tab] || vEnc;
   document.getElementById("view").innerHTML = V();
@@ -225,6 +246,7 @@ async function load() {
     document.getElementById("panel").classList.remove("hidden");
     document.getElementById("upd").textContent = "Actualizado " + new Date().toLocaleTimeString("es-CR");
     draw();
+    if (presOn()) presDraw();
   } catch (e) {
     if (/clave/i.test(e.message)) { document.getElementById("gate").classList.remove("hidden"); document.getElementById("panel").classList.add("hidden"); }
     else TALLER.toast("No se pudo actualizar: " + e.message, true);
@@ -233,6 +255,81 @@ async function load() {
 document.getElementById("kgo").onclick = () => { key = document.getElementById("k").value.trim(); sessionStorage.setItem("panel_k", key); load(); };
 document.getElementById("refresh").onclick = load;
 document.getElementById("showProc").onchange = draw;
+
+/* ---------- Modo presentador: una respuesta a la vez, en grande ---------- */
+let pIdx = 0, pItems = [];
+function presItems() {
+  const sp = document.getElementById("showProc").checked, it = [];
+  const meta = r => sp && r.proceso ? r.proceso : "";
+  const L = TALLER.latest(D.respuestas);
+  const cnt = (rows, opts) => opts.map(o => `${rows.filter(r => r.valor === o[0]).length} ${o[1].toLowerCase()}`).join(" · ");
+  if (tab === "enc" || tab === "datos") {
+    const Q = C.PREGUNTAS_ENCUESTA, E = encuestas();
+    Q.forEach((q, i) => {
+      const rows = E.filter(r => String(r["p" + (i + 1)] || "").trim());
+      it.push({ k: `Encuesta orientadora · Pregunta ${i + 1} de ${Q.length}`, t: q, title: true, m: `${rows.length} respuestas` });
+      rows.forEach(r => it.push({ k: `Pregunta ${i + 1}`, q, t: r["p" + (i + 1)], m: meta(r) }));
+    });
+  } else if (tab === "act1") {
+    const R = L.filter(r => r.actividad === "act1");
+    C.COMPONENTES.forEach(c => {
+      const rows = R.filter(r => r.item === c.nombre);
+      it.push({ k: "Actividad 1 · ACMGN", t: c.nombre, title: true, m: cnt(rows, A1) });
+      rows.filter(r => r.comentario).forEach(r => it.push({ k: "Actividad 1 · ACMGN", q: c.nombre + " · " + (A1.find(o => o[0] === r.valor) || ["", ""])[1], t: r.comentario, m: meta(r) }));
+    });
+    const mj = R.filter(r => r.item === "Mejora metodológica ACMGN");
+    if (mj.length) { it.push({ k: "Actividad 1 · ACMGN", t: "Mejoras propuestas a la metodología", title: true, m: mj.length + " propuestas" });
+      mj.forEach(r => it.push({ k: "Actividad 1 · Mejoras", q: "Mejora metodológica", t: r.comentario, m: meta(r) })); }
+  } else if (tab === "act2") {
+    const R = L.filter(r => r.actividad === "act2");
+    C.ETAPAS_DATO.forEach(e => {
+      const rows = R.filter(r => r.item === "Etapa: " + e.nombre);
+      it.push({ k: "Actividad 2 · El viaje del dato", t: e.nombre, title: true, m: cnt(rows, A2) });
+      rows.filter(r => r.comentario).forEach(r => it.push({ k: "Actividad 2 · " + e.nombre, q: "Dónde se traba", t: r.comentario, m: meta(r) }));
+    });
+    const un = R.filter(r => r.item === "Una sola cosa que resolvería la AE");
+    if (un.length) { it.push({ k: "Actividad 2", t: "Si la Arquitectura Empresarial resolviera una sola cosa…", title: true, m: un.length + " respuestas" });
+      un.forEach(r => it.push({ k: "Actividad 2", q: "Una sola cosa", t: r.comentario, m: meta(r) })); }
+  } else if (tab === "act3") {
+    const R = L.filter(r => r.actividad === "act3");
+    [["Conservar", "Conservar"], ["Soltar", "Soltar"], ["Necesitar", "Necesitar"], ["Pre-mortem 2030", "Pre-mortem 2030: ¿qué salió mal?"], ["Compromiso", "Aportes y compromisos"]].forEach(([item, tit]) => {
+      const rows = R.filter(r => r.item === item);
+      if (!rows.length) return;
+      it.push({ k: "Actividad 3 · De UC a DGIG", t: tit, title: true, m: rows.length + " aportes" });
+      rows.forEach(r => it.push({ k: "Actividad 3 · " + item, q: tit, t: r.comentario, m: meta(r) }));
+    });
+  } else if (tab === "prio") {
+    const votos = TALLER.latest(D.votos, r => r.participante), c = {};
+    votos.forEach(v => c[v.aporte_id] = (c[v.aporte_id] || 0) + 1);
+    TALLER.aportes(D.respuestas).map(i => Object.assign({ v: c[i.aporte_id] || 0 }, i)).sort((a, b) => b.v - a.v).filter(i => i.v)
+      .forEach((r, n) => it.push({ k: `Priorización · puesto ${n + 1}`, q: `${r.v} ${r.v === 1 ? "voto" : "votos"} · ${(TALLER.CATEGORIAS[r.categoria] || {}).label || ""} · ${TALLER.ACTIVIDADES[r.actividad] || ""}`, t: r.comentario, m: meta(r) }));
+  }
+  if (!it.length) it.push({ k: "Modo presentador", t: "Todavía no hay respuestas en esta pestaña.", title: true, m: "" });
+  return it;
+}
+function presDraw() {
+  pItems = presItems(); pIdx = Math.max(0, Math.min(pIdx, pItems.length - 1));
+  const x = pItems[pIdx];
+  document.getElementById("presK").textContent = x.k;
+  document.getElementById("presQ").textContent = x.q || "";
+  const t = document.getElementById("presT"); t.textContent = x.t; t.classList.toggle("title", !!x.title);
+  document.getElementById("presM").textContent = x.m || "";
+  document.getElementById("presN").textContent = `${pIdx + 1} / ${pItems.length}`;
+}
+function presOpen() { if (tab === "datos") tab = "enc"; pIdx = 0; document.getElementById("pres").classList.remove("hidden"); presDraw(); }
+function presClose() { document.getElementById("pres").classList.add("hidden"); if (document.fullscreenElement) document.exitFullscreen(); draw(); }
+const presOn = () => !document.getElementById("pres").classList.contains("hidden");
+document.getElementById("present").onclick = presOpen;
+document.getElementById("presX").onclick = presClose;
+document.getElementById("presPrev").onclick = () => { pIdx--; presDraw(); };
+document.getElementById("presNext").onclick = () => { pIdx++; presDraw(); };
+document.getElementById("presFs").onclick = () => { const el = document.getElementById("pres"); document.fullscreenElement ? document.exitFullscreen() : el.requestFullscreen && el.requestFullscreen(); };
+document.addEventListener("keydown", e => {
+  if (!presOn()) return;
+  if (e.key === "ArrowRight" || e.key === " " || e.key === "PageDown") { e.preventDefault(); pIdx++; presDraw(); }
+  else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); pIdx--; presDraw(); }
+  else if (e.key === "Escape") presClose();
+});
 document.getElementById("big").onchange = e => document.body.classList.toggle("big-text", e.target.checked);
 function schedule() { clearInterval(timer); if (document.getElementById("auto").checked) timer = setInterval(() => { if (!document.hidden) load(); }, C.REFRESCO_PANEL * 1000); }
 document.getElementById("auto").onchange = schedule;

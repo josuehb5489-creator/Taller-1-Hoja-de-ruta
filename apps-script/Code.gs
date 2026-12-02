@@ -14,7 +14,7 @@
  */
 
 var HOJAS = {
-  Encuesta:   ['ts', 'sesion', 'envio', 'p1', 'p2', 'p3', 'p4', 'p5'],
+  Encuesta:   ['ts', 'sesion', 'envio', 'participante', 'proceso', 'p1', 'p2', 'p3', 'p4', 'p5'],
   Respuestas: ['ts', 'sesion', 'envio', 'participante', 'proceso', 'actividad', 'item', 'valor', 'comentario', 'categoria', 'aporte_id'],
   Votos:      ['ts', 'sesion', 'envio', 'participante', 'aporte_id']
 };
@@ -32,6 +32,15 @@ function setup() {
   });
   var def = ss.getSheetByName('Hoja 1') || ss.getSheetByName('Sheet1');
   if (def && ss.getSheets().length > 3 && def.getLastRow() === 0) ss.deleteSheet(def);
+}
+
+// Si la fila de encabezados no coincide con la versión actual, la actualiza
+function ensureHeader_(sh, cols) {
+  var cur = sh.getRange(1, 1, 1, cols.length).getValues()[0].map(String);
+  if (cur.join('|') !== cols.join('|')) {
+    sh.getRange(1, 1, 1, cols.length).setValues([cols]).setFontWeight('bold').setBackground('#12355b').setFontColor('#ffffff');
+    sh.getRange(1, 1, sh.getMaxRows(), cols.length).setNumberFormat('@');
+  }
 }
 
 function out_(obj) {
@@ -55,7 +64,7 @@ function doPost(e) {
 
     if (p.tipo === 'encuesta') {
       hoja = 'Encuesta';
-      var r = [ts, t_(p.sesion), t_(p.envio)];
+      var r = [ts, t_(p.sesion), t_(p.envio), t_(p.participante), t_(p.proceso)];
       for (var i = 0; i < 5; i++) r.push(t_((p.respuestas || [])[i]));
       rows.push(r);
     } else if (p.tipo === 'actividad') {
@@ -77,6 +86,7 @@ function doPost(e) {
     if (rows.length) {
       var sh = ss.getSheetByName(hoja);
       if (!sh) { setup(); sh = ss.getSheetByName(hoja); }
+      ensureHeader_(sh, HOJAS[hoja]);
       sh.getRange(sh.getLastRow() + 1, 1, rows.length, rows[0].length).setValues(rows);
     }
     return out_({ ok: true, filas: rows.length });

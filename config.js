@@ -24,15 +24,14 @@ window.TALLER_CONFIG = {
   PROCESOS: [
     "DICO - Diseño conceptual",
     "PPDG – Programación de la producción de datos geoespaciales",
-    "PGPG - Preparación y generación de proyectos geoespaciales"
+    "PGPG - Preparación y generación de proyectos geoespaciales",
     "AGEC – Actualización de geodatos en campo",
     "GEOP – Geoprocesamiento",
     "CMGN – Cierre del MGN y geodatos asociados",
     "PGEO - Publicación de geodatos",
     "Coordinación UC",
     "Equipo de desarrollo Hoja de Ruta",
-    "ADMIN",
-
+    "ADMIN"
   ],
 
   // Actividad 1 — componentes de la ACMGN que se valoran
@@ -63,7 +62,7 @@ window.TALLER_CONFIG = {
     "Procesos", "Datos", "Aplicaciones", "Tecnología", "Personas y capacidades", "Gobernanza"
   ],
 
-  // Encuesta previa (anónima)
+  // Encuesta orientadora (al inicio del taller)
   PREGUNTAS_ENCUESTA: [
     "¿Por qué necesitamos transformar la forma en que gestionamos la información geoespacial?",
     "¿Qué papel desempeñará la ACMGN en el futuro del INEC?",

@@ -1,18 +1,18 @@
 # Taller Hoja de Ruta DGIG 2026–2030 — Actividades interactivas
 
-Sitio estático (GitHub Pages) + Google Sheets / Apps Script para el Taller de Socialización e Involucramiento sobre P4 ACTMGN, P1 AEGEO y la transición de la Unidad de Cartografía al DGIG.
+Sitio estático (GitHub Pages) + Google Sheets / Apps Script para el Taller de Socialización e Involucramiento sobre P4 ACMGN, P1 AEGEO y la transición de la Unidad de Cartografía al DGIG.
 
 ## Contenido
 
 | Archivo | Para quién | Uso |
 |---|---|---|
 | `index.html` | Participantes | Inicio con enlaces a todas las actividades |
-| `encuesta.html` | Participantes | Encuesta previa **anónima** (5 preguntas). Enviar días antes del taller |
-| `actividad1.html` | Participantes | P4: impacto de cada componente de la ACTMGN en su proceso |
+| `encuesta.html` | Participantes | Encuesta orientadora (5 preguntas), primer punto del taller. Registra el proceso |
+| `actividad1.html` | Participantes | P4: impacto de cada componente de la ACMGN en su proceso |
 | `actividad2.html` | Participantes | P1: viaje del dato por etapas + madurez por dimensión de la AE |
 | `actividad3.html` | Participantes | DGIG: conservar / soltar / necesitar, pre-mortem 2030, preparación y compromiso |
 | `priorizacion.html` | Participantes | Votación (3 votos) sobre todos los aportes del grupo |
-| `panel.html` | **Facilitador** | Resultados en vivo para proyectar en Teams, y descarga de CSV |
+| `panel.html` | **Facilitador** | Resultados en vivo, **Modo presentador** (una respuesta a la vez, en grande; ← → para avanzar, Esc para salir) y descarga de CSV |
 | `config.js` | Facilitador | Única configuración: URL del backend, sesión, procesos, componentes, preguntas |
 | `apps-script/Code.gs` | Facilitador | Backend que guarda todo en Google Sheets |
 
@@ -34,7 +34,7 @@ Sitio estático (GitHub Pages) + Google Sheets / Apps Script para el Taller de S
 | Momento | Participantes abren | Usted proyecta en `panel.html` |
 |---|---|---|
 | Exposición de contexto | — | Pestaña **Encuesta previa**: una pregunta a la vez, con sus respuestas y las palabras más frecuentes |
-| Actividad 1 (≈12 min) | `actividad1.html` | **1 · ACTMGN**: barras de impacto por componente y comentarios |
+| Actividad 1 (≈12 min) | `actividad1.html` | **1 · ACMGN**: barras de impacto por componente y comentarios |
 | Actividad 2 (≈12 min) | `actividad2.html` | **2 · AEGEO**: estado por etapa del dato y madurez promedio |
 | Actividad 3 (≈15 min) | `actividad3.html` | **3 · DGIG**: muro de tres columnas, pre-mortem, preparación y compromisos |
 | Cierre (≈8 min) | `priorizacion.html` | **Priorización**: ranking de votos en vivo |
@@ -42,7 +42,6 @@ Sitio estático (GitHub Pages) + Google Sheets / Apps Script para el Taller de S
 - El panel se actualiza solo cada 15 s. *Texto grande* sirve para proyectar.
 - *Mostrar proceso* está apagado por defecto: con pocas personas, el proceso las identifica. Actívelo solo si el grupo está de acuerdo. Con esa opción aparece además la matriz proceso × componente.
 - Nadie escribe su nombre. Cada navegador recibe un identificador aleatorio, así una persona puede corregir y reenviar su respuesta (se toma la última) y no puede votar dos veces.
-- La encuesta previa no guarda proceso ni identificador.
 - Use un valor nuevo de `SESION` en `config.js` para cada taller del ciclo, o para separar un ensayo del taller real.
 
 ## Evidencia

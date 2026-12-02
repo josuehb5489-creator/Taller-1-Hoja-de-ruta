@@ -1,6 +1,18 @@
 /* Funciones compartidas del taller — no requiere edición */
 (function () {
   const C = window.TALLER_CONFIG;
+  if (!C) {
+    // config.js no cargó (casi siempre por una coma o comilla faltante)
+    document.addEventListener("DOMContentLoaded", () => {
+      document.body.insertAdjacentHTML("afterbegin",
+        '<div style="background:#c0392b;color:#fff;padding:14px 20px;font:16px Segoe UI,Arial,sans-serif">' +
+        '<b>Error en config.js.</b> El archivo tiene un error de escritura (por ejemplo, una coma faltante entre dos elementos de una lista). ' +
+        'Revíselo en GitHub; mientras tanto las actividades no pueden mostrarse.</div>');
+    });
+    throw new Error("TALLER_CONFIG no está definido: revise config.js");
+  }
+  // Compatibilidad: el nombre de la lista de componentes puede ser ACMGN o ACTMGN
+  C.COMPONENTES = C.COMPONENTES_ACMGN || C.COMPONENTES_ACTMGN || [];
   const DEMO = !C.APPS_SCRIPT_URL;
   const DEMO_KEY = "taller_demo_" + C.SESION;
 
@@ -13,7 +25,7 @@
     transicion: { label: "Transición DGIG",      cls: "b-transicion" }
   };
   const ACTIVIDADES = {
-    act1: "Actividad 1 · ACTMGN",
+    act1: "Actividad 1 · ACMGN",
     act2: "Actividad 2 · AEGEO",
     act3: "Actividad 3 · DGIG"
   };
@@ -42,7 +54,7 @@
   function demoWrite(p) {
     const db = demoDB(), ts = new Date().toISOString();
     if (p.tipo === "encuesta") {
-      const r = { ts, sesion: p.sesion, envio: p.envio };
+      const r = { ts, sesion: p.sesion, envio: p.envio, participante: p.participante, proceso: p.proceso };
       p.respuestas.forEach((v, i) => r["p" + (i + 1)] = v);
       db.encuesta.push(r);
     } else if (p.tipo === "actividad") {
@@ -101,7 +113,8 @@
     opts = opts || {};
     const links = [
       ["index.html", "Inicio", "inicio"],
-      ["actividad1.html", "1 · ACTMGN", "act1"],
+      ["encuesta.html", "Encuesta", "enc"],
+      ["actividad1.html", "1 · ACMGN", "act1"],
       ["actividad2.html", "2 · AEGEO", "act2"],
       ["actividad3.html", "3 · DGIG", "act3"],
       ["priorizacion.html", "Priorización", "prio"]
@@ -127,9 +140,13 @@
     const c = CATEGORIAS[cat] || { label: cat || "Sin categoría", cls: "" };
     return `<span class="badge ${c.cls}">${esc(c.label)}</span>`;
   }
+  function backButton() {
+    return `<a class="btn sec" href="index.html">← Regresar al inicio</a>`;
+  }
   function doneScreen(el, titulo, texto, sigHref, sigTxt) {
     el.innerHTML = `<div class="card done"><div class="big">✓</div><h2>${esc(titulo)}</h2><p class="lead" style="margin:8px auto 20px">${esc(texto)}</p>
       <div class="actions" style="justify-content:center">
+        ${backButton()}
         <button class="btn sec" onclick="location.reload()">Revisar o editar mis respuestas</button>
         ${sigHref ? `<a class="btn" href="${sigHref}">${esc(sigTxt)} →</a>` : ""}
       </div></div>`;
@@ -137,5 +154,5 @@
   }
 
   window.TALLER = { C, DEMO, CATEGORIAS, ACTIVIDADES, esc, uid, store, anonId, send, get, latest, aportes,
-    header, toast, procesoSelect, badge, doneScreen, demoDB, demoSave };
+    header, toast, procesoSelect, badge, doneScreen, backButton, demoDB, demoSave };
 })();
