@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Actividad 1 · ACTMGN · Taller Hoja de Ruta DGIG</title>
+<link rel="stylesheet" href="assets/styles.css">
+<script src="config.js"></script><script src="assets/app.js"></script>
+</head>
+<body>
+<main><div class="wrap" id="app">
+  <div class="kicker">Actividad 1 · P4 Actualización Continua del MGN</div>
+  <h1>¿Cómo impacta la ACTMGN mi proceso?</h1>
+  <p class="lead">Para cada componente de la ACTMGN, indique cómo afectaría el trabajo de su proceso. Si quiere, agregue el porqué o una propuesta: esos comentarios pasan a la priorización del cierre.</p>
+
+  <form id="f">
+    <div class="card soft">
+      <label class="f" for="proc">Proceso o rol que representa</label>
+      <div id="procBox"></div>
+    </div>
+    <div class="card" id="comps"></div>
+    <div class="card">
+      <label class="f" for="mejora">¿Qué mejora propondría a la propuesta metodológica de la ACTMGN?</label>
+      <p class="hint">Algo que falte, sobre o convenga ajustar, desde la experiencia de su proceso.</p>
+      <textarea id="mejora"></textarea>
+    </div>
+    <div class="actions"><span class="small" id="cnt"></span><button class="btn" type="submit" id="go">Enviar actividad 1</button></div>
+  </form>
+</div></main>
+<script>
+TALLER.header("act1");
+const { C, esc } = TALLER;
+const KEY = "taller_form_act1_" + C.SESION;
+const prev = TALLER.store(KEY) || {};
+const OPC = [
+  ["facilita", "Facilita mi trabajo", "ok"],
+  ["neutral", "Sin cambio relevante", "neu"],
+  ["complica", "Cambia o complica mi flujo", "bad"],
+  ["duda", "Tengo dudas", "warn"]
+];
+const CAT = { facilita: "idea", neutral: "mejora", complica: "impacto", duda: "necesidad" };
+
+document.getElementById("procBox").innerHTML = TALLER.procesoSelect("proc", prev.proceso || TALLER.store("taller_proceso"));
+document.getElementById("comps").innerHTML = C.COMPONENTES_ACTMGN.map(c => {
+  const p = (prev.items || {})[c.id] || {};
+  return `<div class="comp">
+    <div class="name">${esc(c.nombre)}</div><div class="desc">${esc(c.desc)}</div>
+    <div class="chips" role="radiogroup" aria-label="${esc(c.nombre)}">${OPC.map(o =>
+      `<label class="chip ${o[2]}"><input type="radio" name="r_${c.id}" value="${o[0]}" ${p.valor === o[0] ? "checked" : ""}><span>${o[1]}</span></label>`).join("")}</div>
+    <textarea id="c_${c.id}" placeholder="¿Por qué? ¿Qué propone? (opcional)">${esc(p.comentario || "")}</textarea>
+  </div>`;
+}).join("");
+document.getElementById("mejora").value = prev.mejora || "";
+
+const f = document.getElementById("f");
+const upd = () => {
+  const n = C.COMPONENTES_ACTMGN.filter(c => f.querySelector(`input[name=r_${c.id}]:checked`)).length;
+  document.getElementById("cnt").textContent = n + " de " + C.COMPONENTES_ACTMGN.length + " componentes valorados";
+};
+f.addEventListener("change", upd); upd();
+
+f.addEventListener("submit", async e => {
+  e.preventDefault();
+  const proceso = document.getElementById("proc").value;
+  if (!proceso) return TALLER.toast("Seleccione el proceso que representa.", true);
+  const items = {}, filas = [];
+  for (const c of C.COMPONENTES_ACTMGN) {
+    const r = f.querySelector(`input[name=r_${c.id}]:checked`);
+    if (!r) return TALLER.toast("Falta valorar: " + c.nombre, true);
+    const com = document.getElementById("c_" + c.id).value.trim();
+    items[c.id] = { valor: r.value, comentario: com };
+    filas.push({ item: c.nombre, valor: r.value, comentario: com, categoria: com ? CAT[r.value] : "", aporte_id: com ? TALLER.uid("a-") : "" });
+  }
+  const mejora = document.getElementById("mejora").value.trim();
+  if (mejora) filas.push({ item: "Mejora metodológica ACTMGN", valor: "", comentario: mejora, categoria: "mejora", aporte_id: TALLER.uid("a-") });
+
+  const b = document.getElementById("go"); b.disabled = true; b.textContent = "Enviando…";
+  try {
+    await TALLER.send({ tipo: "actividad", actividad: "act1", participante: TALLER.anonId(), proceso, filas });
+    TALLER.store(KEY, { proceso, items, mejora });
+    TALLER.store("taller_proceso", proceso);
+    TALLER.doneScreen(document.getElementById("app"), "Actividad 1 enviada", "Gracias. Si vuelve a enviarla, se toma en cuenta solo su última versión.", "actividad2.html", "Ir a la actividad 2");
+  } catch (err) {
+    b.disabled = false; b.textContent = "Enviar actividad 1";
+    TALLER.toast("No se pudo enviar: " + err.message, true);
+  }
+});
+</script>
+</body>
+</html>
