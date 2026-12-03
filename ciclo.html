@@ -1,0 +1,478 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<nav style="background:#12355B;color:#fff;padding:10px 24px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;font:14px 'Segoe UI',Arial,sans-serif">
+  <a href="index.html" style="color:#fff;text-decoration:none;font-weight:600;border:1px solid rgba(255,255,255,.35);padding:5px 12px;border-radius:7px">← Regresar al inicio</a>
+  <span style="opacity:.85">Taller Hoja de Ruta DGIG · Ciclo bianual de actualización del MGN (ACMGN)</span>
+  <span style="flex:1"></span>
+  <a href="actividad1.html" style="color:#fff;opacity:.85">Ir a la actividad 1 →</a>
+</nav>
+<title>Ciclo bianual del MGN · Taller Hoja de Ruta DGIG</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#F2F4F1; --surface:#FFFFFF; --ink:#15242A; --muted:#5A6A6F; --faint:#8A9894;
+  --line:#DCE2DD; --line-strong:#B3BEB8; --year-line:#6F7F7B;
+  --band2:#E8EDE9; --band3:#E3E6EE;
+  --f-ipg:#1D6B72; --f-req:#A2620C; --f-prog:#3E4E9E; --f-upd:#2C7A48; --f-mue:#873C73; --f-mgn:#AE452E; --f-eva:#56646A;
+  --on-bar:#FFFFFF; --today:#C0392B; --link:#15242A;
+  --sans:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --cond:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#10181B; --surface:#162126; --ink:#E3EBE9; --muted:#9AABAD; --faint:#6E8084;
+    --line:#233238; --line-strong:#38494F; --year-line:#7C8E8C;
+    --band2:#152227; --band3:#171E2A;
+    --f-ipg:#52B4B7; --f-req:#E0A146; --f-prog:#8E9CEB; --f-upd:#6BC08A; --f-mue:#D38AC1; --f-mgn:#EC8A6D; --f-eva:#9DABB0;
+    --on-bar:#0D1416; --today:#FF6B5B; --link:#E3EBE9;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#10181B; --surface:#162126; --ink:#E3EBE9; --muted:#9AABAD; --faint:#6E8084;
+  --line:#233238; --line-strong:#38494F; --year-line:#7C8E8C;
+  --band2:#152227; --band3:#171E2A;
+  --f-ipg:#52B4B7; --f-req:#E0A146; --f-prog:#8E9CEB; --f-upd:#6BC08A; --f-mue:#D38AC1; --f-mgn:#EC8A6D; --f-eva:#9DABB0;
+  --on-bar:#0D1416; --today:#FF6B5B; --link:#E3EBE9;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5;margin:0}
+.wrap{max-width:1480px;margin:0 auto;padding-inline:24px;padding-block:28px 56px;display:flex;flex-direction:column;gap:22px}
+@media (max-width:640px){.wrap{padding-inline:16px}}
+
+header.top{display:flex;flex-wrap:wrap;gap:18px 32px;align-items:flex-end;justify-content:space-between}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+h1{font-family:var(--cond);font-weight:700;font-size:clamp(28px,4vw,40px);line-height:1.05;margin:0;text-wrap:balance;letter-spacing:.005em}
+.lede{max-width:68ch;color:var(--muted);margin:8px 0 0}
+.controls{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+.ctl{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
+.ctl input[type=number]{width:92px;font:500 16px var(--mono);color:var(--ink);background:var(--surface);border:1px solid var(--line-strong);border-radius:6px;padding:6px 8px}
+.ctl input[type=number]:focus-visible,.switch input:focus-visible+span,button:focus-visible{outline:2px solid var(--f-prog);outline-offset:2px}
+.switch{display:flex;align-items:center;gap:8px;cursor:pointer;font-size:14px;color:var(--muted);user-select:none}
+.switch input{position:absolute;opacity:0;width:1px;height:1px}
+.switch span.t{width:36px;height:20px;border-radius:10px;background:var(--line-strong);position:relative;transition:background .15s}
+.switch span.t::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:var(--surface);transition:transform .15s}
+.switch input:checked+span.t{background:var(--f-prog)}
+.switch input:checked+span.t::after{transform:translateX(16px)}
+
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:var(--muted);align-items:center}
+.legend .k{display:inline-flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:18px;height:10px;border-radius:2px;background:var(--fc)}
+.sw.ghost{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--fc) 35%,transparent) 0 3px,transparent 3px 6px);border:1px dashed var(--fc)}
+.dia{display:inline-block;width:9px;height:9px;transform:rotate(45deg);background:var(--ink)}
+.legend .sep{width:1px;height:14px;background:var(--line-strong)}
+
+.scroller{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px;-webkit-overflow-scrolling:touch}
+.chart{position:relative;--col:52px;--lw:200px}
+.row{display:flex;position:relative}
+.lab{position:sticky;left:0;z-index:4;width:var(--lw);flex:0 0 var(--lw);background:var(--surface);border-right:1px solid var(--line-strong);padding:6px 10px 6px 12px;display:flex;flex-direction:column;justify-content:center;gap:0}
+.trk{position:relative;flex:0 0 auto}
+.hrow .trk{height:26px}
+.hrow{border-bottom:1px solid var(--line)}
+.hrow .cell{position:absolute;top:0;bottom:0;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden}
+.hrow.years .trk{height:34px}
+.hrow.years .cell{justify-content:flex-start;padding-left:10px;font-family:var(--sans);font-size:13px;color:var(--ink);gap:8px}
+.hrow.years .cell b{font-family:var(--mono);font-weight:500;font-size:14px}
+.hrow.years .cell .ph{color:var(--muted);overflow:hidden;text-overflow:ellipsis}
+.hrow.q .cell{font-weight:500;color:var(--ink);letter-spacing:.04em}
+.hrow .lab{font-family:var(--mono);font-size:11px;color:var(--faint);letter-spacing:.06em;text-transform:uppercase}
+
+.lane{border-bottom:1px solid var(--line)}
+.lane:last-of-type{border-bottom:0}
+.lane .code{font-family:var(--cond);font-weight:700;font-size:15px;letter-spacing:.03em;color:var(--fc);display:flex;align-items:center;gap:7px;line-height:1.15}
+.lane .code::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--fc);flex:0 0 auto}
+.lane .name{font-size:12.5px;color:var(--muted);line-height:1.25}
+
+.grid{position:absolute;top:0;bottom:0;left:var(--lw);pointer-events:none;z-index:0}
+.grid .band{position:absolute;top:0;bottom:0}
+.grid .vl{position:absolute;top:0;bottom:0;width:1px;background:var(--line)}
+.grid .vl.q{background:var(--line-strong)}
+.grid .vl.y{background:var(--year-line);width:2px;margin-left:-1px}
+.grid .today{position:absolute;top:0;bottom:0;width:0;border-left:2px dotted var(--today)}
+.grid .today span{position:absolute;top:4px;left:4px;font:500 10px var(--mono);color:var(--today);background:var(--surface);padding:0 3px;border-radius:3px;white-space:nowrap}
+
+.it{position:absolute;height:20px;border:0;padding:0 7px;margin:0;border-radius:4px;background:var(--fc);color:var(--on-bar);font:600 12.5px var(--cond);letter-spacing:.015em;text-align:left;white-space:nowrap;cursor:pointer;display:flex;align-items:center;z-index:1;transition:opacity .15s, box-shadow .15s}
+.it .tx{overflow:hidden;text-overflow:ellipsis;display:block;pointer-events:none}
+.it.out .tx{position:absolute;left:calc(100% + 6px);top:50%;transform:translateY(-50%);color:var(--ink);overflow:visible;font-weight:600}
+.it.clipL{border-top-left-radius:0;border-bottom-left-radius:0}
+.it.clipR{border-top-right-radius:0;border-bottom-right-radius:0}
+.it.ghost{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--fc) 26%,transparent) 0 4px,transparent 4px 8px);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--fc) 70%,transparent);color:color-mix(in srgb,var(--fc) 65%,var(--ink))}
+.it.ghost.out .tx{color:var(--muted);font-weight:500}
+.it.ms{width:14px;height:14px;padding:0;border-radius:2px;transform:rotate(45deg);background:var(--fc);margin-top:3px}
+.it.ms .tx{transform:rotate(-45deg) translate(0,0);left:auto;top:auto;position:absolute;}
+.it.ms.ghost{background:color-mix(in srgb,var(--fc) 30%,var(--surface));box-shadow:inset 0 0 0 1px var(--fc)}
+.msl{position:absolute;font:600 12.5px var(--cond);color:var(--ink);white-space:nowrap;pointer-events:none;z-index:1;height:20px;display:flex;align-items:center;transition:opacity .15s}
+.msl.ghost{color:var(--muted);font-weight:500}
+.steps{position:absolute;height:18px;display:flex;gap:2px;z-index:1;cursor:pointer;border:0;padding:0;background:none;transition:opacity .15s}
+.steps span{flex:1;border-radius:3px;background:color-mix(in srgb,var(--fc) 18%,var(--surface));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--fc) 45%,transparent);color:var(--fc);font:500 10.5px var(--mono);display:flex;align-items:center;justify-content:center}
+.steps.ghost span{background:transparent;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--fc) 40%,transparent);border:0}
+.it.sel{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--ink)}
+.it.ms.sel{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--ink)}
+.chart.has-sel .it:not(.sel):not(.rel),.chart.has-sel .msl:not(.sel):not(.rel),.chart.has-sel .steps:not(.sel){opacity:.22}
+svg.links{position:absolute;top:0;left:0;pointer-events:none;z-index:3;overflow:visible}
+svg.links path{fill:none;stroke:var(--link);stroke-width:1.6;opacity:.75}
+svg.links path.in{stroke-dasharray:4 3}
+svg.links marker path{fill:var(--link);stroke:none;opacity:.85}
+
+.below{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:start}
+@media (max-width:900px){.below{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px 22px;display:flex;flex-direction:column;gap:12px}
+.panel h2{font-family:var(--cond);font-weight:700;font-size:24px;line-height:1.1;margin:0;text-wrap:balance}
+.panel .unit{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--fc)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:500 12px var(--mono);padding:3px 8px;border-radius:999px;border:1px solid var(--line-strong);color:var(--muted);background:transparent}
+.chip.solid{background:var(--fc);border-color:var(--fc);color:var(--on-bar)}
+.panel p{margin:0;max-width:68ch}
+.panel ol{margin:0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:8px;counter-reset:s}
+.panel ol li{counter-increment:s;display:grid;grid-template-columns:26px 1fr;gap:8px;font-size:14px}
+.panel ol li::before{content:counter(s);font:500 12px var(--mono);color:var(--fc);border:1px solid color-mix(in srgb,var(--fc) 50%,transparent);border-radius:4px;height:22px;display:flex;align-items:center;justify-content:center}
+.panel ol li b{font-weight:600}
+.rel-h{font-family:var(--mono);font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--faint);margin:4px 0 6px}
+.rel-list{display:flex;flex-wrap:wrap;gap:6px}
+.rel-list button{font:500 13px var(--sans);text-align:left;border:1px solid var(--line-strong);background:var(--bg);color:var(--ink);border-radius:6px;padding:4px 9px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.rel-list button:hover{border-color:var(--fc)}
+.rel-list button i{font-style:normal;font:700 12px var(--cond);color:var(--fc);letter-spacing:.03em}
+.rel-none{font-size:13px;color:var(--faint)}
+.factors{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.factors div{border-top:2px solid var(--fc);padding-top:6px;font-size:13px;color:var(--muted)}
+.factors div b{display:block;color:var(--ink);font-size:14px;font-weight:600}
+
+.seq h2{font-size:22px}
+.seq .q{display:grid;grid-template-columns:78px 1fr;gap:10px;padding-block:10px;border-top:1px solid var(--line)}
+.seq .q:first-of-type{border-top:0;padding-top:2px}
+.seq .qh{font:500 12px var(--mono);color:var(--muted);padding-top:3px;line-height:1.35}
+.seq .qh b{display:block;color:var(--ink);font-size:14px;font-weight:500}
+.seq ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px}
+.seq li button{all:unset;cursor:pointer;display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:baseline;width:100%;padding:3px 6px;border-radius:5px;font-size:14px}
+.seq li button:hover{background:var(--bg)}
+.seq li button:focus-visible{outline:2px solid var(--f-prog)}
+.seq li .u{font:700 12px var(--cond);color:var(--fc);letter-spacing:.03em;min-width:62px}
+.seq li .w{grid-column:2;font:400 11.5px var(--mono);color:var(--faint)}
+.note{font-size:13px;color:var(--muted);margin:0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div>
+      <p class="eyebrow">INEC · DGIG · Unidad de Cartografía</p>
+      <h1 id="h1">Flujo de actualización del MGN</h1>
+         </div>
+    <div class="controls">
+      <label class="ctl" for="y1">Primer año del ciclo <input id="y1" type="number" min="2000" max="2100" step="1" value="2026"></label>
+      <label class="switch" for="ov"><input id="ov" type="checkbox" checked><span class="t"></span>Mostrar ciclos traslapados</label>
+    </div>
+  </header>
+
+  <div class="legend" id="legend"></div>
+
+  <div class="scroller" id="scroller"><div class="chart" id="chart"></div></div>
+
+  <div class="below">
+    <section class="panel" id="detail" aria-live="polite"></section>
+    <section class="panel seq" id="seq"></section>
+  </div>
+</div>
+
+<script>
+(function(){
+const MES=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+const NM=27; // 24 meses del ciclo + T1 del tercer año
+let Y1=2026, COL=52, LW=200, SHOW_OV=true, SEL='ipg1';
+
+const FAM={ipg:'--f-ipg',req:'--f-req',prog:'--f-prog',upd:'--f-upd',mue:'--f-mue',mgn:'--f-mgn',eva:'--f-eva'};
+const LANES=[
+ {id:'ipg', code:'IPG', name:'Índice de prioridad geográfica', f:'ipg', rows:2},
+ {id:'dico',code:'DICO',name:'Requerimientos de las OE', f:'req', rows:3},
+ {id:'ppdg',code:'PPDG',name:'Programación · recursos y PAAG', f:'prog', rows:4},
+ {id:'mgp', code:'MGP', name:'Marco Geoestadístico Preliminar', f:'prog', rows:2},
+ {id:'pgpg',code:'PGPG',name:'Proyectos geoespaciales', f:'prog', rows:2},
+ {id:'agec',code:'AGEC',name:'Actualización en campo', f:'upd', rows:2},
+ {id:'geop',code:'GEOP',name:'Geoprocesamiento y gabinete', f:'upd', rows:2},
+ {id:'mue', code:'Muestreo',name:'Selección secundaria', f:'mue', rows:1},
+ {id:'mgn', code:'MGN', name:'Cierre del Marco', f:'mgn', rows:1},
+ {id:'pub', code:'Publicación',name:'BD de publicación', f:'mgn', rows:1},
+ {id:'eva', code:'Evaluación',name:'Procesos, cumplimiento, calidad', f:'eva', rows:1},
+];
+const LANE=Object.fromEntries(LANES.map(l=>[l.id,l]));
+
+const STEPS=[
+ ['Detección de expansión','En Google Earth Engine, Sentinel-1 + Sentinel-2 comparan dos periodos y generan un GeoJSON de polígonos de expansión de infraestructura.'],
+ ['Áreas de descarga HRI','Los polígonos de expansión delimitan dónde se descargan las imágenes de alta resolución.'],
+ ['Segmentación semántica','En Google Colab, las HRI se segmentan para obtener las huellas de infraestructura.'],
+ ['Comparación con RA y MGN','Las huellas se cruzan con los registros administrativos y la capa de viviendas y referencias del MGN para hallar edificaciones nuevas o no punteadas.'],
+ ['Capa IPG por UPM','Prioridad de cada UPM según tres factores: discrepancia de estructuras frente al MGN, registros administrativos y rezago.'],
+ ['Matriz de decisión','Matriz HTML que define si cada UPM se actualiza en campo o en oficina.'],
+];
+
+const D={
+ ipg:c=>`Pipeline de priorización calculado sobre el MGN cerrado. Define qué UPM entran por actualización continua y si se atienden en campo (AGEC) o en oficina (GEOP).`,
+};
+
+// s,e en meses desde enero del año 1 (0 = ene Y1). c: 0 ciclo anterior, 1 ciclo actual, 2 ciclo siguiente.
+const ITEMS=[
+ // ----- ciclo actual -----
+ {id:'ipg1',lane:'ipg',row:0,s:0,e:3,c:1,label:'Cálculo del IPG (para {Y2})',steps:true,
+  desc:'Pipeline de priorización sobre el MGN del cierre anterior. Define qué UPM entran por actualización continua y si se atienden en campo (AGEC) o en oficina (GEOP).',
+  feeds:['paag1','mgpin1']},
+ {id:'dicoe1',lane:'dico',row:0,kind:'ms',s:2,c:1,label:'Envío del formulario',when:'Marzo {Y1}',
+  desc:'DICO envía a las Operaciones Estadísticas el formulario de requerimientos para {Y2}.',feeds:['dicof1']},
+ {id:'dicof1',lane:'dico',row:1,s:2,e:4,c:1,label:'OE completan requerimientos {Y2}',
+  desc:'Cada Operación Estadística llena el formulario con las UPM y productos geoespaciales que necesitará en {Y2}.',feeds:['dicol1']},
+ {id:'dicol1',lane:'dico',row:2,kind:'ms',s:4,c:1,label:'Fecha límite',when:'Fin de abril {Y1}',
+  desc:'Los formularios deben estar completos antes de terminar abril, porque el cálculo de plazas, vehículos y gastos depende de ellos.',feeds:['plz1','gas1','mpre1','paag1']},
+ {id:'plz1',lane:'ppdg',row:1,s:3,e:4,c:1,label:'Plazas y vehículos',
+  desc:'PPDG calcula el requerimiento de plazas y vehículos para {Y2}, según los formularios de requerimientos y las muestras preliminares.',feeds:['paag1']},
+ {id:'gas1',lane:'ppdg',row:2,s:3,e:4,c:1,label:'Gastos de actualización',
+  desc:'PPDG calcula el presupuesto (gastos de actualización) para {Y2}, a partir de los mismos insumos.',feeds:['paag1']},
+ {id:'mpre1',lane:'ppdg',row:3,s:3,e:4,c:1,label:'Solicitud preliminar de muestras',
+  desc:'PPDG solicita de forma preliminar las muestras de las OE incluidas en los requerimientos. Son un factor clave para el cálculo de plazas, vehículos y presupuesto.',feeds:['plz1','gas1']},
+ {id:'paag1',lane:'ppdg',row:0,s:9,e:12,c:1,label:'Plan anual de actualización de geodatos {Y2}',
+  desc:'PPDG elabora el PAAG {Y2}. Primero entran las UPM requeridas por las Operaciones Estadísticas; luego las UPM prioritarias del IPG, hasta la capacidad máxima instalada de AGEC (campo) y GEOP (oficina).',feeds:['mgpu1','agec1','gab1']},
+ {id:'mgpin1',lane:'mgp',row:0,s:9,e:13,c:1,label:'Estructuras nuevas del IPG + validaciones',
+  desc:'Desde el último trimestre de {Y1}, MGP recibe los puntos de estructuras nuevas del pipeline. También valida cambios de DTA, revisa fusiones y divisiones de UGM y digitaliza vías nuevas.',feeds:['mgpu1']},
+ {id:'mgpu1',lane:'mgp',row:1,s:11,e:13,c:1,label:'MGP de las UPM a actualizar',
+  desc:'Marco Geoestadístico Preliminar de las UPM programadas en el PAAG. Debe estar listo antes de preparar los proyectos geoespaciales.',feeds:['pgc1']},
+ {id:'pgc1',lane:'pgpg',row:0,s:11,e:13,c:1,label:'Proyectos geoespaciales de campo',
+  desc:'PGPG genera los proyectos geoespaciales de todas las UPM que se levantarán o actualizarán en campo.',feeds:['agec1']},
+ {id:'agec1',lane:'agec',row:0,s:12,e:24,c:1,label:'Actualización de geodatos en campo · orden del PAAG',
+  desc:'AGEC actualiza en campo todas las UPM de los requerimientos recibidos por DICO en {Y1} y las UPM del IPG que requieren campo. Sigue el orden del PAAG durante todo {Y2}.',feeds:['val1']},
+ {id:'val1',lane:'agec',row:1,s:12.5,e:24,c:1,label:'Validación temática y geoespacial',
+  desc:'AGEC valida lo levantado antes de entregarlo a Geoprocesamiento.',feeds:['agd1']},
+ {id:'agd1',lane:'geop',row:0,s:12.5,e:24,c:1,label:'AGD · incorpora levantamientos y genera listado para Muestreo',
+  desc:'Cada UPM levantada y validada entra a Actualización de geodatos: se incorporan los cambios de AGEC y se elabora el listado que requiere la Unidad de Muestreo.',feeds:['sel1','cie2']},
+ {id:'gab1',lane:'geop',row:1,s:12,e:24,c:1,label:'Actualización en gabinete · UPM del IPG',
+  desc:'GEOP actualiza en oficina las UPM que la matriz de decisión del IPG asignó a gabinete.',feeds:['cie2']},
+ {id:'sel1',lane:'mue',row:0,s:13,e:24,c:1,label:'Selección secundaria · listado de vuelta a la UC',
+  desc:'La Unidad de Muestreo toma las UPM de las OE ya geoprocesadas, selecciona las viviendas a visitar y devuelve el listado con la selección secundaria.',feeds:['pgoe1']},
+ {id:'pgoe1',lane:'pgpg',row:1,s:13,e:24,c:1,label:'Proyectos por UPM con selección secundaria · entrega a las OE',
+  desc:'PGPG genera el proyecto geoespacial de cada UPM de las Operaciones Estadísticas con la selección secundaria incorporada, y entrega los productos solicitados.',feeds:[]},
+ {id:'cie1',lane:'mgn',row:0,s:11,e:13,c:1,label:'Cierre MGN {Y1}',
+  desc:'Se integran al MGN todas las actualizaciones hechas en {Y1}. Es el insumo principal del IPG que se calcula en el primer trimestre de {Y2}.',feeds:['ipg2','pub1']},
+ {id:'cie2',lane:'mgn',row:0,s:23,e:25,c:1,label:'Cierre MGN {Y2}',
+  desc:'Integra las actualizaciones de las Operaciones Estadísticas y del IPG hechas en {Y2}. Alimenta el IPG de {Y3} y la publicación.',feeds:['ipg3','pub2']},
+ {id:'pub1',lane:'pub',row:0,s:13,e:15,c:1,label:'Productos del cierre {Y1}',
+  desc:'Publicación de Geodatos toma el cierre del MGN y genera los productos en su propia base de datos de publicación, con columnas informativas (no operativas) ajustadas a las necesidades estadísticas y a la DTA. Ventana indicativa.',feeds:[]},
+ {id:'pub2',lane:'pub',row:0,s:25,e:27,c:1,label:'Productos del cierre {Y2}',
+  desc:'Mismo proceso de publicación a partir del cierre de {Y2}. Ventana indicativa.',feeds:[]},
+ {id:'eva1',lane:'eva',row:0,s:11,e:12,c:1,label:'Evaluación {Y1}',
+  desc:'Evaluación de fin de año: procesos, cumplimiento de lo programado y calidad de los productos.',feeds:[]},
+ {id:'eva2',lane:'eva',row:0,s:23,e:24,c:1,label:'Evaluación {Y2}',
+  desc:'Evaluación de fin de año: procesos, cumplimiento de lo programado y calidad de los productos.',feeds:[]},
+
+ // ----- ciclo anterior (se ejecuta en el año 1) -----
+ {id:'cie0',lane:'mgn',row:0,s:-1,e:1,c:0,label:'Cierre MGN {Y0}',desc:'Cierre del año anterior. Es el insumo del IPG que se calcula en el primer trimestre de {Y1}.',feeds:['ipg1','pub0']},
+ {id:'pub0',lane:'pub',row:0,s:1,e:3,c:0,label:'Productos del cierre {Y0}',desc:'Publicación a partir del cierre de {Y0}. Ventana indicativa.',feeds:[]},
+ {id:'mgpu0',lane:'mgp',row:1,s:-1,e:1,c:0,label:'MGP',desc:'MGP de las UPM del PAAG {Y1} (ciclo anterior).',feeds:['pgc0']},
+ {id:'pgc0',lane:'pgpg',row:0,s:-1,e:1,c:0,label:'Proyectos de campo',desc:'Proyectos geoespaciales de campo del PAAG {Y1} (ciclo anterior).',feeds:['agec0']},
+ {id:'agec0',lane:'agec',row:0,s:0,e:12,c:0,label:'Actualización en campo del PAAG {Y1}',desc:'Ejecución en {Y1} del ciclo anterior ({Y0}–{Y1}). Estas actualizaciones entran al cierre de {Y1}.',feeds:['val0']},
+ {id:'val0',lane:'agec',row:1,s:0.5,e:12,c:0,label:'Validación (ciclo anterior)',desc:'Validación temática y geoespacial del ciclo anterior.',feeds:['agd0']},
+ {id:'agd0',lane:'geop',row:0,s:0.5,e:12,c:0,label:'AGD (ciclo anterior)',desc:'Geoprocesamiento de las UPM del PAAG {Y1}.',feeds:['sel0','cie1']},
+ {id:'gab0',lane:'geop',row:1,s:0,e:12,c:0,label:'Gabinete (ciclo anterior)',desc:'Actualización en oficina de las UPM del IPG del PAAG {Y1}.',feeds:['cie1']},
+ {id:'sel0',lane:'mue',row:0,s:1,e:12,c:0,label:'Selección secundaria (ciclo anterior)',desc:'Selección secundaria de las OE de {Y1}.',feeds:['pgoe0']},
+ {id:'pgoe0',lane:'pgpg',row:1,s:1,e:12,c:0,label:'Proyectos y entregas a las OE de {Y1}',desc:'Entregas a las Operaciones Estadísticas de {Y1} (ciclo anterior).',feeds:[]},
+
+ // ----- ciclo siguiente (inicia en el año 2) -----
+ {id:'ipg2',lane:'ipg',row:0,s:12,e:15,c:2,label:'Cálculo del IPG (para {Y3})',steps:true,
+  desc:'Mismos pasos que en {Y1}, ahora sobre el cierre MGN {Y1}. El resultado pasa a PPDG para el PAAG {Y3}.',feeds:['paag2','mgpin2']},
+ {id:'dicoe2',lane:'dico',row:0,kind:'ms',s:14,c:2,label:'Envío del formulario',when:'Marzo {Y2}',desc:'DICO envía el formulario de requerimientos para {Y3}.',feeds:['dicof2']},
+ {id:'dicof2',lane:'dico',row:1,s:14,e:16,c:2,label:'OE completan requerimientos {Y3}',desc:'Requerimientos de las OE para {Y3}.',feeds:['dicol2']},
+ {id:'dicol2',lane:'dico',row:2,kind:'ms',s:16,c:2,label:'Fecha límite',when:'Fin de abril {Y2}',desc:'Cierre de formularios para {Y3}.',feeds:['plz2','gas2','mpre2','paag2']},
+ {id:'plz2',lane:'ppdg',row:1,s:15,e:16,c:2,label:'Plazas y vehículos {Y3}',desc:'Cálculo de plazas y vehículos para {Y3}.',feeds:['paag2']},
+ {id:'gas2',lane:'ppdg',row:2,s:15,e:16,c:2,label:'Gastos {Y3}',desc:'Cálculo de gastos de actualización para {Y3}.',feeds:['paag2']},
+ {id:'mpre2',lane:'ppdg',row:3,s:15,e:16,c:2,label:'Muestras preliminares {Y3}',desc:'Solicitud preliminar de muestras para {Y3}.',feeds:['plz2','gas2']},
+ {id:'paag2',lane:'ppdg',row:0,s:21,e:24,c:2,label:'PAAG {Y3}',desc:'Plan anual de actualización de geodatos de {Y3}.',feeds:['mgpu2','agec2','gab2']},
+ {id:'mgpin2',lane:'mgp',row:0,s:21,e:25,c:2,label:'Estructuras nuevas del IPG + validaciones',desc:'Insumos del IPG {Y2} para el MGP del ciclo siguiente.',feeds:['mgpu2']},
+ {id:'mgpu2',lane:'mgp',row:1,s:23,e:25,c:2,label:'MGP {Y3}',desc:'MGP de las UPM del PAAG {Y3}.',feeds:['pgc2']},
+ {id:'pgc2',lane:'pgpg',row:0,s:23,e:25,c:2,label:'Proyectos de campo {Y3}',desc:'Proyectos geoespaciales de campo para {Y3}.',feeds:['agec2']},
+ {id:'pgoe2',lane:'pgpg',row:1,s:25,e:27,c:2,label:'Entregas a las OE de {Y3}',desc:'Proyectos y entregas del ciclo siguiente.',feeds:[]},
+ {id:'agec2',lane:'agec',row:0,s:24,e:27,c:2,label:'Campo {Y3}',desc:'Actualización en campo del PAAG {Y3}.',feeds:['val2']},
+ {id:'val2',lane:'agec',row:1,s:24.5,e:27,c:2,label:'Validación {Y3}',desc:'Validación del ciclo siguiente.',feeds:['agd2']},
+ {id:'agd2',lane:'geop',row:0,s:24.5,e:27,c:2,label:'AGD {Y3}',desc:'Geoprocesamiento del ciclo siguiente.',feeds:['sel2']},
+ {id:'gab2',lane:'geop',row:1,s:24,e:27,c:2,label:'Gabinete {Y3}',desc:'Actualización en oficina del ciclo siguiente.',feeds:[]},
+ {id:'sel2',lane:'mue',row:0,s:25,e:27,c:2,label:'Selección secundaria {Y3}',desc:'Selección secundaria del ciclo siguiente.',feeds:['pgoe2']},
+ {id:'ipg3',lane:'ipg',row:0,s:24,e:27,c:2,label:'IPG (para {Y4})',steps:true,desc:'Cálculo del IPG sobre el cierre MGN {Y2}, para el PAAG {Y4}.',feeds:[]},
+];
+const BY=Object.fromEntries(ITEMS.map(i=>[i.id,i]));
+const INPUTS={}; ITEMS.forEach(i=>(i.feeds||[]).forEach(t=>{(INPUTS[t]=INPUTS[t]||[]).push(i.id)}));
+
+const fmt=s=>s.replace(/\{Y(\d)\}/g,(_,n)=>String(Y1+Number(n)-1));
+const mName=m=>MES[((m%12)+12)%12]+' '+(Y1+Math.floor(m/12));
+function when(it){
+  if(it.when) return fmt(it.when);
+  const a=Math.floor(it.s), b=Math.ceil(it.e)-1;
+  if(a===b) return mName(a);
+  const ya=Y1+Math.floor(a/12), yb=Y1+Math.floor(b/12);
+  const ma=MES[((a%12)+12)%12], mb=MES[((b%12)+12)%12];
+  return ya===yb? `${ma}–${mb} ${ya}` : `${ma} ${ya} – ${mb} ${yb}`;
+}
+const cycleName=c=>c===1?`Ciclo ${Y1}–${Y1+1}`:c===0?`Ciclo anterior (${Y1-1}–${Y1})`:`Ciclo siguiente (${Y1+1}–${Y1+2})`;
+const visible=it=>SHOW_OV||it.c===1;
+
+let ctx;
+function textW(t){ if(!ctx){ctx=document.createElement('canvas').getContext('2d');} ctx.font='600 12.5px "Barlow Condensed", "Arial Narrow", sans-serif'; return ctx.measureText(t).width; }
+
+const chart=document.getElementById('chart');
+const ROWH=28, PADV=7;
+
+function render(){
+  const narrow=window.matchMedia('(max-width: 640px)').matches;
+  COL=narrow?44:52; LW=narrow?112:204;
+  chart.style.setProperty('--col',COL+'px'); chart.style.setProperty('--lw',LW+'px');
+  const TW=NM*COL;
+  chart.style.width=(LW+TW)+'px';
+  let h='';
+  // grid
+  h+=`<div class="grid" style="width:${TW}px">`;
+  h+=`<div class="band" style="left:${12*COL}px;width:${12*COL}px;background:var(--band2)"></div>`;
+  h+=`<div class="band" style="left:${24*COL}px;width:${3*COL}px;background:var(--band3)"></div>`;
+  for(let m=1;m<NM;m++){ h+=`<div class="vl ${m%12===0?'y':m%3===0?'q':''}" style="left:${m*COL}px"></div>`; }
+  const now=new Date(); const tm=(now.getFullYear()-Y1)*12+now.getMonth()+(now.getDate()-1)/new Date(now.getFullYear(),now.getMonth()+1,0).getDate();
+  if(tm>=0&&tm<=NM) h+=`<div class="today" style="left:${tm*COL}px"><span>Hoy</span></div>`;
+  h+=`</div>`;
+  // headers
+  const yrs=[[0,12,Y1,'Año 1'],[12,24,Y1+1,'Año 2'],[24,27,Y1+2,narrow?'Año 3':'Año 3 · continúa']];
+  h+=`<div class="row hrow years"><div class="lab">Año</div><div class="trk" style="width:${TW}px">`+
+     yrs.map(([a,b,y,t])=>`<div class="cell" style="left:${a*COL}px;width:${(b-a)*COL}px"><b>${y}</b><span class="ph">${t}</span></div>`).join('')+`</div></div>`;
+  h+=`<div class="row hrow q"><div class="lab">Trimestre</div><div class="trk" style="width:${TW}px">`;
+  for(let q=0;q<NM/3;q++) h+=`<div class="cell" style="left:${q*3*COL}px;width:${3*COL}px">T${q%4+1}</div>`;
+  h+=`</div></div>`;
+  h+=`<div class="row hrow"><div class="lab">Mes</div><div class="trk" style="width:${TW}px">`;
+  for(let m=0;m<NM;m++) h+=`<div class="cell" style="left:${m*COL}px;width:${COL}px">${MES[m%12]}</div>`;
+  h+=`</div></div>`;
+  // lanes
+  for(const L of LANES){
+    const hh=L.rows*ROWH+PADV*2-8;
+    h+=`<div class="row lane" style="--fc:var(${FAM[L.f]})"><div class="lab"><span class="code">${L.code}</span><span class="name">${L.name}</span></div><div class="trk" style="width:${TW}px;height:${hh}px">`;
+    for(const it of ITEMS.filter(i=>i.lane===L.id&&visible(i))){
+      const g=it.c!==1?' ghost':'';
+      const top=PADV+it.row*ROWH-4;
+      const lab=fmt(it.label);
+      if(it.kind==='ms'){
+        const x=it.s*COL;
+        h+=`<button class="it ms${g}" data-id="${it.id}" style="left:${x-7}px;top:${top}px" title="${lab} · ${when(it)}" aria-label="${lab}, ${when(it)}"></button>`;
+        h+=`<span class="msl${g}" data-for="${it.id}" style="left:${x+11}px;top:${top}px">${lab}</span>`;
+        continue;
+      }
+      const s=Math.max(0,it.s), e=Math.min(NM,it.e);
+      if(e<=s) continue;
+      const w=(e-s)*COL, x=s*COL;
+      const out=textW(lab)+16>w;
+      const cls=`it${g}${out?' out':''}${it.s<0?' clipL':''}${it.e>NM?' clipR':''}`;
+      h+=`<button class="${cls}" data-id="${it.id}" style="left:${x}px;top:${top}px;width:${w}px" title="${lab} · ${when(it)}"><span class="tx">${lab}</span></button>`;
+      if(it.steps){
+        const sw=w;
+        h+=`<button class="steps${g}" data-id="${it.id}" style="left:${x}px;top:${top+ROWH+1}px;width:${sw}px" aria-label="Pasos del pipeline IPG">`+
+           STEPS.map((_,k)=>`<span title="${STEPS[k][0]}">${k+1}</span>`).join('')+`</button>`;
+      }
+    }
+    h+=`</div></div>`;
+  }
+  h+=`<svg class="links" id="links"><defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z"/></marker></defs></svg>`;
+  chart.innerHTML=h;
+  applySel();
+  renderLegend(); renderSeq();
+}
+
+function related(id){ return [...(INPUTS[id]||[]),...(BY[id].feeds||[])].filter(x=>BY[x]&&visible(BY[x])); }
+
+function applySel(){
+  chart.classList.toggle('has-sel',!!SEL);
+  chart.querySelectorAll('.sel,.rel').forEach(e=>e.classList.remove('sel','rel'));
+  const svg=document.getElementById('links');
+  svg.querySelectorAll('path.l').forEach(p=>p.remove());
+  const cr=chart.getBoundingClientRect();
+  svg.setAttribute('width',cr.width); svg.setAttribute('height',cr.height);
+  if(!SEL||!BY[SEL]||!visible(BY[SEL])){ SEL=SEL&&BY[SEL]&&visible(BY[SEL])?SEL:null; renderDetail(); return; }
+  chart.querySelectorAll(`[data-id="${SEL}"],[data-for="${SEL}"]`).forEach(e=>e.classList.add('sel'));
+  const ins=(INPUTS[SEL]||[]).filter(x=>visible(BY[x])), outs=(BY[SEL].feeds||[]).filter(x=>BY[x]&&visible(BY[x]));
+  [...ins,...outs].forEach(r=>chart.querySelectorAll(`[data-id="${r}"],[data-for="${r}"]`).forEach(e=>e.classList.add('rel')));
+  const rect=id=>{const el=chart.querySelector(`.it[data-id="${id}"]`); if(!el) return null; const r=el.getBoundingClientRect(); return {l:r.left-cr.left,r:r.right-cr.left,t:r.top-cr.top,b:r.bottom-cr.top,cy:(r.top+r.bottom)/2-cr.top};};
+  const draw=(a,b,cls)=>{
+    const A=rect(a),B=rect(b); if(!A||!B) return;
+    let d;
+    if(B.l>=A.r-2){
+      const x1=A.r,y1=A.cy,x2=B.l-2,y2=B.cy,dx=Math.max(18,(x2-x1)/2);
+      d=`M${x1},${y1} C${x1+dx},${y1} ${x2-dx},${y2} ${x2},${y2}`;
+    }else{
+      const down=B.t>A.t;
+      const x1=Math.min(Math.max(B.l+10,A.l+8),A.r-8);
+      const x2=Math.min(Math.max(x1,B.l+8),B.r-8);
+      const y1=down?A.b:A.t, y2=down?B.t-2:B.b+2, dy=(y2-y1)/2;
+      d=`M${x1},${y1} C${x1},${y1+dy} ${x2},${y2-dy} ${x2},${y2}`;
+    }
+    const p=document.createElementNS('http://www.w3.org/2000/svg','path');
+    p.setAttribute('d',d); p.setAttribute('class','l '+cls); p.setAttribute('marker-end','url(#ah)');
+    svg.appendChild(p);
+  };
+  ins.forEach(i=>draw(i,SEL,'in')); outs.forEach(o=>draw(SEL,o,'out'));
+  renderDetail();
+}
+
+function relBtn(id){ const it=BY[id], L=LANE[it.lane]; return `<button data-go="${id}" style="--fc:var(${FAM[L.f]})"><i>${L.code}</i>${fmt(it.label)}</button>`; }
+
+function renderDetail(){
+  const el=document.getElementById('detail');
+  if(!SEL){ el.style.removeProperty('--fc'); el.innerHTML=`<h2>Seleccione una actividad</h2><p class="note">Haga clic en cualquier barra o hito del cronograma para ver su descripción, sus insumos y a qué alimenta.</p>`; return; }
+  const it=BY[SEL], L=LANE[it.lane];
+  el.style.setProperty('--fc',`var(${FAM[L.f]})`);
+  const ins=(INPUTS[SEL]||[]).filter(x=>visible(BY[x])), outs=(it.feeds||[]).filter(x=>BY[x]&&visible(BY[x]));
+  let h=`<div class="unit">${L.code} · ${L.name}</div><h2>${fmt(it.label)}</h2>
+    <div class="chips"><span class="chip solid">${when(it)}</span><span class="chip">${cycleName(it.c)}</span></div>
+    <p>${fmt(it.desc||'')}</p>`;
+  if(it.steps){
+    h+=`<div><div class="rel-h">Pasos del pipeline</div><ol>`+STEPS.map(([t,d])=>`<li><span><b>${t}.</b> ${d}</span></li>`).join('')+`</ol></div>`;
+    h+=`<div><div class="rel-h">Factores del IPG por UPM</div><div class="factors">
+      <div><b>Discrepancia</b>Estructuras nuevas detectadas que no están en el MGN.</div>
+      <div><b>Registros administrativos</b>Permisos de construcción y nuevas conexiones de agua y electricidad.</div>
+      <div><b>Rezago</b>Años desde la última actualización de la UPM.</div></div></div>`;
+    h+=`<div><div class="rel-h">Criterios de la matriz · campo u oficina</div><div class="factors">
+      <div><b>Calidad de los RA</b>Confiabilidad de los registros administrativos de la zona.</div>
+      <div><b>Concordancia</b>Coincidencia entre puntos del MGN y los RA.</div>
+      <div><b>Zonas especiales</b>Verticalidad, asentamientos informales, áreas silvestres protegidas.</div></div></div>`;
+  }
+  h+=`<div><div class="rel-h">Recibe insumos de</div>${ins.length?`<div class="rel-list">${ins.map(relBtn).join('')}</div>`:`<div class="rel-none">Sin insumos dentro de este periodo.</div>`}</div>`;
+  h+=`<div><div class="rel-h">Alimenta a</div>${outs.length?`<div class="rel-list">${outs.map(relBtn).join('')}</div>`:`<div class="rel-none">Producto final de esta cadena.</div>`}</div>`;
+  el.innerHTML=h;
+}
+
+function renderSeq(){
+  const el=document.getElementById('seq');
+  const cur=ITEMS.filter(i=>i.c===1).sort((a,b)=>a.s-b.s||((b.kind==='ms')-(a.kind==='ms'))||LANES.indexOf(LANE[a.lane])-LANES.indexOf(LANE[b.lane]));
+  const groups={};
+  cur.forEach(i=>{const m=Math.max(0,Math.floor(i.s)); const k=Math.floor(m/3); (groups[k]=groups[k]||[]).push(i);});
+  let h=`<h2>Secuencia del ciclo ${Y1}–${Y1+1}</h2><div>`;
+  Object.keys(groups).map(Number).sort((a,b)=>a-b).forEach(k=>{
+    h+=`<div class="q"><div class="qh"><b>T${k%4+1}</b>${Y1+Math.floor(k/4)}</div><ul>`+
+      groups[k].map(i=>{const L=LANE[i.lane];return `<li><button data-go="${i.id}" style="--fc:var(${FAM[L.f]})"><span class="u">${L.code}</span><span>${fmt(i.label)}</span><span class="w">${when(i)}</span></button></li>`}).join('')+`</ul></div>`;
+  });
+  h+=`</div>`;
+  el.innerHTML=h;
+}
+
+function renderLegend(){
+  const fams=[['ipg','Priorización (IPG)'],['req','Requerimientos (DICO)'],['prog','Programación, recursos y preparación'],['upd','Actualización'],['mue','Muestreo'],['mgn','Cierre y publicación'],['eva','Evaluación']];
+  document.getElementById('legend').innerHTML=fams.map(([f,t])=>`<span class="k" style="--fc:var(${FAM[f]})"><span class="sw"></span>${t}</span>`).join('')+
+   `<span class="sep"></span><span class="k" style="--fc:var(--muted)"><span class="sw ghost"></span>Ciclo anterior o siguiente</span><span class="k"><span class="dia"></span>Hito</span><span class="k"><span style="display:inline-block;width:18px;border-top:1.6px dashed var(--ink)"></span>Insumo</span><span class="k"><span style="display:inline-block;width:18px;border-top:1.6px solid var(--ink)"></span>Alimenta a</span>`;
+}
+
+function select(id,scroll){
+  SEL=(SEL===id&&!scroll)?null:id; applySel();
+  if(scroll&&SEL){ const el=chart.querySelector(`.it[data-id="${id}"]`); const sc=document.getElementById('scroller');
+    if(el){ const x=el.offsetLeft+LW-sc.clientWidth/2+el.offsetWidth/2; sc.scrollTo({left:Math.max(0,x),behavior:'smooth'}); sc.scrollIntoView({block:'nearest',behavior:'smooth'}); } }
+}
+chart.addEventListener('click',e=>{const b=e.target.closest('[data-id]'); if(b) select(b.dataset.id,false); else if(e.target.closest('.trk')){SEL=null;applySel();}});
+document.getElementById('detail').addEventListener('click',e=>{const b=e.target.closest('[data-go]'); if(b) select(b.dataset.go,true);});
+document.getElementById('seq').addEventListener('click',e=>{const b=e.target.closest('[data-go]'); if(b) select(b.dataset.go,true);});
+document.getElementById('y1').addEventListener('input',e=>{const v=parseInt(e.target.value,10); if(v>=1900&&v<=2200){Y1=v; render();}});
+document.getElementById('ov').addEventListener('change',e=>{SHOW_OV=e.target.checked; render();});
+let rt; window.addEventListener('resize',()=>{clearTimeout(rt); rt=setTimeout(render,120);});
+render();
+if(document.fonts&&document.fonts.ready) document.fonts.ready.then(render);
+})();
+</script>
+
+</body></html>

@@ -118,7 +118,18 @@ function vAct1() {
 }
 function vAct2() {
   const R = TALLER.latest(D.respuestas).filter(r => r.actividad === "act2");
-  let html = `<div class="card"><h2>El viaje del dato: estado actual por etapa</h2>${legend(A2)}` +
+  const cnt = pre => { const c = {}; R.filter(r => r.item.startsWith(pre)).forEach(r => { const k = r.item.slice(pre.length); c[k] = (c[k] || 0) + 1; }); return c; };
+  const usoBars = (titulo, lista, c) => { const mx = Math.max(1, ...Object.values(c)); return `<div class="card"><h2>${titulo}</h2>` + lista.map(x =>
+    `<div class="row"><div class="lbl">${esc(x)}</div><div class="bar"><i style="width:${100 * (c[x] || 0) / mx}%;background:var(--teal)"></i></div><div class="n">${c[x] || 0}</div></div>`).join("") + `</div>`; };
+  let html = `<div class="card"><h2>Propuestas de arquitectura de datos</h2>${legend(A1)}` +
+    C.DECISIONES_DATOS.map(d => stacked(R.filter(r => r.item === "Datos: " + d.nombre), A1, d.nombre)).join("") + `</div>`;
+  html += `<div class="grid g2">` + C.DECISIONES_DATOS.map(d => {
+    const cm = R.filter(r => r.item === "Datos: " + d.nombre && r.comentario);
+    return cm.length ? `<div class="card"><h3>${esc(d.nombre)}</h3>${quotes(cm)}</div>` : "";
+  }).join("") + `</div>`;
+  html += `<div class="grid g2">${usoBars("Capas que usan los procesos", C.CAPAS_MGN, cnt("Capa: "))}${usoBars("Campos más consultados", C.CAMPOS_MGN, cnt("Campo: "))}</div>`;
+  html += `<div class="card"><h2>Campos que faltan, sobran o deberían cambiar</h2>${quotes(R.filter(r => r.item === "Campo que falta o sobra"))}</div>`;
+  html += `<div class="card"><h2>El viaje del dato: estado actual por etapa</h2>${legend(A2)}` +
     C.ETAPAS_DATO.map(e => stacked(R.filter(r => r.item === "Etapa: " + e.nombre), A2, e.nombre)).join("") + `</div>`;
   html += `<div class="card"><h2>Madurez percibida por dimensión (1–5)</h2>` + C.DIMENSIONES_AE.map(d => {
     const v = R.filter(r => r.item === "Madurez: " + d).map(r => +r.valor).filter(Boolean);
@@ -284,6 +295,14 @@ function presItems() {
       mj.forEach(r => it.push({ k: "Actividad 1 · Mejoras", q: "Mejora metodológica", t: r.comentario, m: meta(r) })); }
   } else if (tab === "act2") {
     const R = L.filter(r => r.actividad === "act2");
+    C.DECISIONES_DATOS.forEach(d => {
+      const rows = R.filter(r => r.item === "Datos: " + d.nombre);
+      it.push({ k: "Actividad 2 · Arquitectura de datos", t: d.nombre, title: true, m: cnt(rows, A1) });
+      rows.filter(r => r.comentario).forEach(r => it.push({ k: "Actividad 2 · Arquitectura de datos", q: d.nombre + " · " + (A1.find(o => o[0] === r.valor) || ["", ""])[1], t: r.comentario, m: meta(r) }));
+    });
+    const fl = R.filter(r => r.item === "Campo que falta o sobra");
+    if (fl.length) { it.push({ k: "Actividad 2 · Arquitectura de datos", t: "Campos que faltan, sobran o deberían cambiar", title: true, m: fl.length + " aportes" });
+      fl.forEach(r => it.push({ k: "Actividad 2 · Campos", q: "Campo que falta o sobra", t: r.comentario, m: meta(r) })); }
     C.ETAPAS_DATO.forEach(e => {
       const rows = R.filter(r => r.item === "Etapa: " + e.nombre);
       it.push({ k: "Actividad 2 · El viaje del dato", t: e.nombre, title: true, m: cnt(rows, A2) });

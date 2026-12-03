@@ -9,8 +9,8 @@
 <body>
 <main><div class="wrap" id="app">
   <div class="kicker">Actividad 2 · P1 Arquitectura Empresarial Geoespacial</div>
-  <h1>El viaje del dato</h1>
-  <p class="lead">Piense en un dato que su proceso produce o usa con frecuencia (una UGM nueva, un lote de viviendas, una capa para una operación estadística). Recórralo etapa por etapa: ¿dónde fluye bien y dónde se traba?</p>
+  <h1>Arquitectura de datos y el viaje del dato</h1>
+  <p class="lead">Primero, cómo le afectan las propuestas de arquitectura de datos del MGN y qué capas y campos usa su proceso. Después, recorra un dato que su proceso produce o usa con frecuencia: ¿dónde fluye bien y dónde se traba?</p>
 
   <form id="f">
     <div class="card soft">
@@ -21,18 +21,34 @@
     </div>
 
     <div class="card">
-      <h2>A · ¿Cómo funciona hoy cada etapa?</h2>
+      <h2>A · Propuestas de arquitectura de datos del MGN</h2>
+      <p class="hint">¿Cómo afectaría cada propuesta el trabajo de su proceso?</p>
+      <div id="decs"></div>
+    </div>
+
+    <div class="card">
+      <h2>B · Capas y campos que usa su proceso</h2>
+      <label class="f" style="margin-top:6px">Capas del MGN con las que trabaja</label>
+      <div class="chips" id="capas"></div>
+      <label class="f" style="margin-top:14px">Campos que consulta o edita con frecuencia</label>
+      <div class="chips" id="campos"></div>
+      <label class="f" for="faltan" style="margin-top:14px">¿Qué campo le falta, sobra o debería cambiar?</label>
+      <textarea id="faltan" placeholder="Ej.: un campo de fecha de la última visita de campo por UPM (opcional)"></textarea>
+    </div>
+
+    <div class="card">
+      <h2>C · El viaje del dato: ¿cómo funciona hoy cada etapa?</h2>
       <div id="etapas"></div>
     </div>
 
     <div class="card">
-      <h2>B · ¿Qué tan organizada está hoy la UC en cada dimensión?</h2>
+      <h2>D · ¿Qué tan organizada está hoy la UC en cada dimensión?</h2>
       <p class="hint">1 = desordenado, depende de personas · 3 = definido pero con vacíos · 5 = estandarizado, documentado y medido</p>
       <div id="dims"></div>
     </div>
 
     <div class="card">
-      <label class="f" for="idea">C · Si la Arquitectura Empresarial resolviera una sola cosa en su proceso, ¿cuál sería?</label>
+      <label class="f" for="idea">E · Si la Arquitectura Empresarial resolviera una sola cosa en su proceso, ¿cuál sería?</label>
       <textarea id="idea"></textarea>
     </div>
     <div class="actions"><a class="btn sec" href="index.html">← Regresar al inicio</a><span style="flex:1"></span><span class="small" id="cnt"></span><button class="btn" type="submit" id="go">Enviar actividad 2</button></div>
@@ -42,11 +58,26 @@
 TALLER.header("act2");
 const { C, esc } = TALLER;
 const KEY = "taller_form_act2_" + C.SESION;
-const prev = TALLER.store(KEY) || { etapas: {}, dims: {} };
+const prev = Object.assign({ etapas: {}, dims: {}, decs: {}, capas: [], campos: [] }, TALLER.store(KEY) || {});
+const OPC = [["facilita", "Facilita mi trabajo", "ok"], ["neutral", "Sin cambio relevante", "neu"], ["complica", "Cambia o complica mi flujo", "bad"], ["duda", "Tengo dudas", "warn"]];
+const CATD = { facilita: "idea", neutral: "mejora", complica: "impacto", duda: "necesidad" };
 const SEM = [["bien", "Funciona bien", "ok"], ["dificultad", "Con dificultades", "warn"], ["critico", "Crítico", "bad"], ["na", "No participo", "neu"]];
 
 document.getElementById("procBox").innerHTML = TALLER.procesoSelect("proc", prev.proceso || TALLER.store("taller_proceso"));
 document.getElementById("dato").value = prev.dato || "";
+document.getElementById("decs").innerHTML = C.DECISIONES_DATOS.map(d => {
+  const p = prev.decs[d.id] || {};
+  return `<div class="comp">
+    <div class="name">${esc(d.nombre)}</div><div class="desc">${esc(d.desc)}</div>
+    <div class="chips">${OPC.map(o => `<label class="chip ${o[2]}"><input type="radio" name="dd_${d.id}" value="${o[0]}" ${p.valor === o[0] ? "checked" : ""}><span>${o[1]}</span></label>`).join("")}</div>
+    <textarea id="dc_${d.id}" placeholder="¿Por qué? ¿Qué implicaría para su proceso? (opcional)">${esc(p.comentario || "")}</textarea>
+  </div>`;
+}).join("");
+const checks = (id, list, sel) => document.getElementById(id).innerHTML = list.map((x, i) =>
+  `<label class="chip num"><input type="checkbox" name="${id}" value="${esc(x)}" ${sel.includes(x) ? "checked" : ""}><span>${esc(x)}</span></label>`).join("");
+checks("capas", C.CAPAS_MGN, prev.capas);
+checks("campos", C.CAMPOS_MGN, prev.campos);
+document.getElementById("faltan").value = prev.faltan || "";
 document.getElementById("etapas").innerHTML = C.ETAPAS_DATO.map((e, i) => {
   const p = prev.etapas[e.id] || {};
   return `<div class="comp">
@@ -65,9 +96,10 @@ document.getElementById("idea").value = prev.idea || "";
 
 const f = document.getElementById("f");
 const upd = () => {
+  const dd = C.DECISIONES_DATOS.filter(d => f.querySelector(`input[name=dd_${d.id}]:checked`)).length;
   const a = C.ETAPAS_DATO.filter(e => f.querySelector(`input[name=e_${e.id}]:checked`)).length;
   const b = C.DIMENSIONES_AE.filter((_, i) => f.querySelector(`input[name=d_${i}]:checked`)).length;
-  document.getElementById("cnt").textContent = `Etapas ${a}/${C.ETAPAS_DATO.length} · Dimensiones ${b}/${C.DIMENSIONES_AE.length}`;
+  document.getElementById("cnt").textContent = `Propuestas ${dd}/${C.DECISIONES_DATOS.length} · Etapas ${a}/${C.ETAPAS_DATO.length} · Dimensiones ${b}/${C.DIMENSIONES_AE.length}`;
 };
 f.addEventListener("change", upd); upd();
 
@@ -76,7 +108,20 @@ f.addEventListener("submit", async ev => {
   const proceso = document.getElementById("proc").value;
   if (!proceso) return TALLER.toast("Seleccione el proceso que representa.", true);
   const dato = document.getElementById("dato").value.trim();
-  const etapas = {}, dims = {}, filas = [];
+  const etapas = {}, dims = {}, decs = {}, filas = [];
+  for (const d of C.DECISIONES_DATOS) {
+    const r = f.querySelector(`input[name=dd_${d.id}]:checked`);
+    if (!r) return TALLER.toast("Falta valorar la propuesta: " + d.nombre, true);
+    const com = document.getElementById("dc_" + d.id).value.trim();
+    decs[d.id] = { valor: r.value, comentario: com };
+    filas.push({ item: "Datos: " + d.nombre, valor: r.value, comentario: com, categoria: com ? CATD[r.value] : "", aporte_id: com ? TALLER.uid("a-") : "" });
+  }
+  const capas = [...f.querySelectorAll("input[name=capas]:checked")].map(x => x.value);
+  const campos = [...f.querySelectorAll("input[name=campos]:checked")].map(x => x.value);
+  capas.forEach(c => filas.push({ item: "Capa: " + c, valor: "1", comentario: "", categoria: "", aporte_id: "" }));
+  campos.forEach(c => filas.push({ item: "Campo: " + c, valor: "1", comentario: "", categoria: "", aporte_id: "" }));
+  const faltan = document.getElementById("faltan").value.trim();
+  if (faltan) filas.push({ item: "Campo que falta o sobra", valor: "", comentario: faltan, categoria: "mejora", aporte_id: TALLER.uid("a-") });
   for (const e of C.ETAPAS_DATO) {
     const r = f.querySelector(`input[name=e_${e.id}]:checked`);
     if (!r) return TALLER.toast("Falta valorar la etapa: " + e.nombre, true);
@@ -97,7 +142,7 @@ f.addEventListener("submit", async ev => {
   const b = document.getElementById("go"); b.disabled = true; b.textContent = "Enviando…";
   try {
     await TALLER.send({ tipo: "actividad", actividad: "act2", participante: TALLER.anonId(), proceso, filas });
-    TALLER.store(KEY, { proceso, dato, etapas, dims, idea });
+    TALLER.store(KEY, { proceso, dato, etapas, dims, idea, decs, capas, campos, faltan });
     TALLER.store("taller_proceso", proceso);
     TALLER.doneScreen(document.getElementById("app"), "Actividad 2 enviada", "Gracias. Si vuelve a enviarla, se toma en cuenta solo su última versión.", "actividad3.html", "Ir a la actividad 3");
   } catch (err) {

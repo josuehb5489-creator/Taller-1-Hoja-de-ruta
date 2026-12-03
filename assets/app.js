@@ -114,6 +114,7 @@
     const links = [
       ["index.html", "Inicio", "inicio"],
       ["encuesta.html", "Encuesta", "enc"],
+      ["ciclo.html", "Ciclo ACMGN", "ciclo"],
       ["actividad1.html", "1 · ACMGN", "act1"],
       ["actividad2.html", "2 · AEGEO", "act2"],
       ["actividad3.html", "3 · DGIG", "act3"],
