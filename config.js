@@ -48,13 +48,13 @@ window.TALLER_CONFIG = {
   DECISIONES_DATOS: [
     { id: "edif", nombre: "Unir las capas de Viviendas y Referencias en una sola capa de Edificaciones",
       desc: "Hoy son dos capas de puntos: cuando una vivienda cambia de uso, el elemento pasa de una capa a la otra." },
-    { id: "cod9", nombre: "Codificación propuesta de 9 dígitos: provincia (1) + cantón (2) + distrito (2) + UGM (4)",
-      desc: "Hoy CODIGO_UGM tiene 8 caracteres. La propuesta se concilia en C3-T3; no hay conversión automática." },
+    { id: "cod14", nombre: "Codificación propuesta para edificaciones (14 dígitos): provincia (1) + cantón (2) + distrito (2) + urbano/rural (1) + UGM (3) + número de edificación (3) + código de uso (2)",
+      desc: "Hoy CODIGO_UGM tiene 8 caracteres. La propuesta identifica cada edificación dentro de su UGM y su uso; no hay conversión automática." },
     { id: "vers", nombre: "Identidad permanente y ediciones: cada objeto conserva su identificador aunque cambie su código",
       desc: "Las ediciones publicadas no se modifican; las divisiones, fusiones y cambios de código quedan como eventos." }
   ],
   CAPAS_MGN: ["UGER (región)", "UGEP (provincia)", "UGEC (cantón)", "UGED (distrito)", "UGM", "UPM",
-    "Viviendas", "Referencias", "Localidades", "Vías", "Ríos"],
+    "Viviendas", "Referencias", "Localidades", "Vías", "Ríos", "Agencias", "Zonas", "UGAS", "Catálogos y metadatos"],
   CAMPOS_MGN: ["CODIGO_PCD", "CODIGO_UPM", "CODIGO_UGM", "Códigos históricos 2011 / 2022", "TIPO_CAMBIO_UGM",
     "CANTIDAD_VIVIENDAS", "LIMITE_DTA", "AREA_M2", "FUENTE", "FECHA_ACTUALIZACION", "Categoría / CODIGO_SNIT"],
 
